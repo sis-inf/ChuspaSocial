@@ -28,9 +28,15 @@
 -- datos personales, por eso nunca se muestra. Se clasifica en una categoría fija
 -- según palabras clave: spam, ofensivo, inapropiado u otro.
 --
--- Estado: install.xml y docs/modelo-datos.md definen open, resolved y dismissed,
--- pero el servicio de reportes guarda códigos numéricos (0 a 3). La consulta
--- acepta ambos y los normaliza:
+-- Estado: la columna status es CHAR(20) en install.xml (VARCHAR(20) en MariaDB y
+-- en PostgreSQL), no un entero. install.xml y docs/modelo-datos.md definen los
+-- valores de texto open, resolved y dismissed, pero el servicio de reportes
+-- guarda códigos numéricos (0 a 3), que quedan almacenados como texto ('0' a '3').
+-- Por eso todas las comparaciones usan literales de texto entre comillas. No
+-- compare con números (status = 0): PostgreSQL falla con "operator does not
+-- exist: character varying = integer" y MariaDB convierte ambos lados a número,
+-- de modo que cualquier texto ('open', 'resolved'...) valdría 0 y se contaría
+-- como pendiente. La consulta acepta ambos formatos y los normaliza:
 --   pendiente  = 'open' o '0'
 --   resuelto   = 'resolved', '1' (revisado) o '3' (con acción)
 --   descartado = 'dismissed' o '2'
