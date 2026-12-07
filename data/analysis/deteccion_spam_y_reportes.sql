@@ -189,8 +189,10 @@ ORDER BY
 --     4 semanas anteriores y recibió 3 o más de golpe.
 --   * Con muy pocos reportes por semana, un solo reporte cambia mucho las tasas;
 --     evite sacar conclusiones con totales menores a 3.
---   * Para ver solo los picos, agregue "WHERE es_pico = 1" al final de la
---     consulta (antes del ORDER BY) o filtre la columna en su herramienta.
+--   * Para ver solo los picos, quite el comentario de la línea
+--     "-- WHERE es_pico = 1" del SELECT final. El filtro se aplica sobre la
+--     capa "resultado", donde es_pico ya es una columna: en el mismo SELECT que
+--     calcula el alias no podría usarse en el WHERE.
 
 WITH base AS (
     SELECT
@@ -247,7 +249,8 @@ comparado AS (
         s.semana_unix,
         s.total_reportes,
         s.pendientes
-)
+),
+resultado AS (
 SELECT
     k.courseid,
     CASE
@@ -272,10 +275,24 @@ FROM
     comparado k
 LEFT JOIN
     {course} c ON c.id = k.courseid
+)
+SELECT
+    courseid,
+    materia,
+    semana_unix,
+    total_reportes,
+    pendientes,
+    tasa_pendientes,
+    promedio_previo_4s,
+    veces_el_promedio,
+    es_pico
+FROM
+    resultado
+-- WHERE es_pico = 1
 ORDER BY
     es_pico DESC,
-    k.semana_unix DESC,
-    k.total_reportes DESC;
+    semana_unix DESC,
+    total_reportes DESC;
 
 /*
 =========================================
