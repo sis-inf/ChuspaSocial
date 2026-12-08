@@ -50,11 +50,21 @@ Feature: Publications on the general wall and on course walls
     And I follow "Wall"
     And I should see "Publicacion solo para Curso 1"
 
+  @javascript
   Scenario: A user who is not enrolled in a course cannot access its wall
-    Given I log in as "student2"
-    When I am on "Curso 1" course homepage
-    Then I should not see "Wall"
+    # Curso 1 is the first course created in the Background, so its id is 2 (the site course is 1).
+    Given I log in as "student1"
+    And I am on "Curso 1" course homepage
+    And I follow "Wall"
+    And I set the field "Post content" to "Publicacion solo para Curso 1"
+    And I press "Publish"
+    And I should see "Publicacion solo para Curso 1"
+    And I log out
+    When I log in as "student2"
+    And I visit "/local/chuspasocial/course.php?id=2"
+    Then I should see "You cannot enrol yourself in this course"
     And I should not see "Publicacion solo para Curso 1"
+    And I should not see "Post content"
 
   @javascript
   Scenario: A post on one course wall is not shown on the wall of another course
