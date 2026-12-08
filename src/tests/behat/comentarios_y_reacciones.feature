@@ -10,7 +10,7 @@ Feature: Comments and reactions on a publication with AJAX
       | student1 | Student   | One      | student1@example.com |
     And I log in as "student1"
     And I visit "/local/chuspasocial/index.php"
-    And I set the field "Message" to "Publicacion para interactuar"
+    And I set the field "Post content" to "Publicacion para interactuar"
     And I press "Publish"
     And I should see "Publicacion para interactuar"
 
