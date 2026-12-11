@@ -26,10 +26,11 @@ use advanced_testcase;
  *
  * @package    local_chuspasocial
  * @category   test
+ * @copyright  2026 SIS-INF
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_chuspasocial\event\post_deleted
  */
 class post_deleted_test extends advanced_testcase {
-
     /**
      * Configuracion inicial antes de cada prueba.
      */
@@ -72,7 +73,7 @@ class post_deleted_test extends advanced_testcase {
         $events = $sink->get_events();
 
         // Filtrar solo los eventos post_deleted.
-        $postdeletedevents = array_filter($events, function($e) {
+        $postdeletedevents = array_filter($events, function ($e) {
             return $e instanceof post_deleted;
         });
 
