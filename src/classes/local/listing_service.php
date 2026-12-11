@@ -209,10 +209,12 @@ class listing_service {
      *
      * @param int $listingid Id of the listing.
      * @param array $courseids Ids of the courses to link to the listing.
-     * @throws \moodle_exception If a course does not exist.
+     * @throws \moodle_exception If the listing or a course does not exist.
      */
     public static function set_courses(int $listingid, array $courseids): void {
         global $DB;
+
+        $DB->get_record('local_chuspasocial_listing', ['id' => $listingid], 'id', MUST_EXIST);
 
         $courseids = array_values(array_unique(array_map('intval', $courseids)));
 
