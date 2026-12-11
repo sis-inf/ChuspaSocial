@@ -125,13 +125,11 @@ class report_item extends external_api {
             }
         }
 
-        $data = new \stdClass();
-        $data->userid = (int) $USER->id;
-        $data->itemtype = $params['itemtype'];
-        $data->itemid = (int) $params['itemid'];
-        $data->reason = $params['reason'];
-
-        report_service::create_report($data);
+        report_service::create_report(
+            $params['itemtype'],
+            (int) $params['itemid'],
+            $params['reason']
+        );
 
         return ['status' => true];
     }
