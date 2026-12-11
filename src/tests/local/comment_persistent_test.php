@@ -34,29 +34,6 @@ class comment_persistent_test extends advanced_testcase {
     }
 
     /**
-     * Creates a post record for the comment tests.
-     *
-     * @param int $userid User who owns the post.
-     * @return \stdClass The created post.
-     */
-    private function create_test_post(int $userid): \stdClass {
-        global $DB;
-
-        $id = $DB->insert_record('local_chuspasocial_post', (object) [
-            'userid' => $userid,
-            'courseid' => 0,
-            'type' => 'post',
-            'content' => 'Publicación de prueba',
-            'contentformat' => FORMAT_PLAIN,
-            'hidden' => 0,
-            'timecreated' => time(),
-            'timemodified' => time(),
-        ]);
-
-        return $DB->get_record('local_chuspasocial_post', ['id' => $id], '*', MUST_EXIST);
-    }
-
-    /**
      * Crea un comentario de prueba.
      *
      * @param int $userid Identificador del usuario.
@@ -87,7 +64,19 @@ class comment_persistent_test extends advanced_testcase {
         global $DB;
 
         $user = $this->getDataGenerator()->create_user();
-        $post = $this->create_test_post($user->id);
+        $post = $this->getDataGenerator()->create_record(
+            'local_chuspasocial_post',
+            [
+                'userid' => $user->id,
+                'courseid' => 0,
+                'type' => 'post',
+                'content' => 'Publicación de prueba',
+                'contentformat' => FORMAT_PLAIN,
+                'hidden' => 0,
+                'timecreated' => time(),
+                'timemodified' => time(),
+            ]
+        );
 
         $comment = $this->create_test_comment($user->id, $post->id);
 
@@ -104,7 +93,19 @@ class comment_persistent_test extends advanced_testcase {
      */
     public function test_retrieve_existing_comment(): void {
         $user = $this->getDataGenerator()->create_user();
-        $post = $this->create_test_post($user->id);
+        $post = $this->getDataGenerator()->create_record(
+            'local_chuspasocial_post',
+            [
+                'userid' => $user->id,
+                'courseid' => 0,
+                'type' => 'post',
+                'content' => 'Publicación de prueba',
+                'contentformat' => FORMAT_PLAIN,
+                'hidden' => 0,
+                'timecreated' => time(),
+                'timemodified' => time(),
+            ]
+        );
 
         $created = $this->create_test_comment($user->id, $post->id);
         $retrieved = new comment($created->get('id'));
@@ -117,7 +118,19 @@ class comment_persistent_test extends advanced_testcase {
      */
     public function test_comment_post_association(): void {
         $user = $this->getDataGenerator()->create_user();
-        $post = $this->create_test_post($user->id);
+        $post = $this->getDataGenerator()->create_record(
+            'local_chuspasocial_post',
+            [
+                'userid' => $user->id,
+                'courseid' => 0,
+                'type' => 'post',
+                'content' => 'Publicación de prueba',
+                'contentformat' => FORMAT_PLAIN,
+                'hidden' => 0,
+                'timecreated' => time(),
+                'timemodified' => time(),
+            ]
+        );
 
         $created = $this->create_test_comment($user->id, $post->id);
         $retrieved = new comment($created->get('id'));
@@ -130,7 +143,19 @@ class comment_persistent_test extends advanced_testcase {
      */
     public function test_comment_author_association(): void {
         $user = $this->getDataGenerator()->create_user();
-        $post = $this->create_test_post($user->id);
+        $post = $this->getDataGenerator()->create_record(
+            'local_chuspasocial_post',
+            [
+                'userid' => $user->id,
+                'courseid' => 0,
+                'type' => 'post',
+                'content' => 'Publicación de prueba',
+                'contentformat' => FORMAT_PLAIN,
+                'hidden' => 0,
+                'timecreated' => time(),
+                'timemodified' => time(),
+            ]
+        );
 
         $created = $this->create_test_comment($user->id, $post->id);
         $retrieved = new comment($created->get('id'));

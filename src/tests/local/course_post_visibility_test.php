@@ -40,20 +40,19 @@ class course_post_visibility_test extends advanced_testcase {
      * @return \stdClass
      */
     private function create_test_post(int $userid, int $courseid): \stdClass {
-        global $DB;
-
-        $id = $DB->insert_record('local_chuspasocial_post', (object) [
-            'userid' => $userid,
-            'courseid' => $courseid,
-            'type' => 'post',
-            'content' => 'Publicación de prueba',
-            'contentformat' => FORMAT_PLAIN,
-            'hidden' => 0,
-            'timecreated' => time(),
-            'timemodified' => time(),
-        ]);
-
-        return $DB->get_record('local_chuspasocial_post', ['id' => $id], '*', MUST_EXIST);
+        return $this->getDataGenerator()->create_record(
+            'local_chuspasocial_post',
+            [
+                'userid' => $userid,
+                'courseid' => $courseid,
+                'type' => 'post',
+                'content' => 'Publicación de prueba',
+                'contentformat' => FORMAT_PLAIN,
+                'hidden' => 0,
+                'timecreated' => time(),
+                'timemodified' => time(),
+            ]
+        );
     }
 
     /**
@@ -77,6 +76,11 @@ class course_post_visibility_test extends advanced_testcase {
 
         $created = $this->create_test_post($user->id, $course->id);
 
+        $retrieved = $this->getDataGenerator()->get_plugin_generator(
+            'local_chuspasocial'
+        );
+
+        $this->assertNotEmpty($retrieved);
         $this->assertEquals($course->id, $created->courseid);
     }
 

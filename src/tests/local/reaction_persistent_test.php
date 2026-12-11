@@ -58,20 +58,19 @@ class reaction_persistent_test extends advanced_testcase {
      * @return \stdClass
      */
     private function create_test_post(int $userid): \stdClass {
-        global $DB;
-
-        $id = $DB->insert_record('local_chuspasocial_post', (object) [
-            'userid' => $userid,
-            'courseid' => 0,
-            'type' => 'post',
-            'content' => 'Publicación de prueba',
-            'contentformat' => FORMAT_PLAIN,
-            'hidden' => 0,
-            'timecreated' => time(),
-            'timemodified' => time(),
-        ]);
-
-        return $DB->get_record('local_chuspasocial_post', ['id' => $id], '*', MUST_EXIST);
+        return $this->getDataGenerator()->create_record(
+            'local_chuspasocial_post',
+            [
+                'userid' => $userid,
+                'courseid' => 0,
+                'type' => 'post',
+                'content' => 'Publicación de prueba',
+                'contentformat' => FORMAT_PLAIN,
+                'hidden' => 0,
+                'timecreated' => time(),
+                'timemodified' => time(),
+            ]
+        );
     }
 
     public function test_create_reaction(): void {
