@@ -106,37 +106,37 @@ jobs:
 
       - name: Run mustache
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci mustache ./plugin/src
+        run: moodle-plugin-ci mustache --moodle ./moodle ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Run phpdoc
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci phpdoc --max-warnings 0 ./plugin/src
+        run: moodle-plugin-ci phpdoc --moodle ./moodle --max-warnings 0 ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Validate plugin structure
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci validate ./plugin/src
+        run: moodle-plugin-ci validate --moodle ./moodle ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Validate upgrade savepoints
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci savepoints ./plugin/src
+        run: moodle-plugin-ci savepoints --moodle ./moodle ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Run grunt
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci grunt --max-lint-warnings 0 ./plugin/src
+        run: moodle-plugin-ci grunt --moodle ./moodle --max-lint-warnings 0 ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Run behat
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci behat --profile chrome ./plugin/src
+        run: moodle-plugin-ci behat --moodle ./moodle --profile chrome ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
