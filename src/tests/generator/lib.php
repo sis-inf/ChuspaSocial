@@ -35,6 +35,35 @@ defined('MOODLE_INTERNAL') || die();
  */
 class local_chuspasocial_generator extends component_generator_base {
     /**
+     * Creates a listing for testing.
+     *
+     * @param array $record Listing data.
+     * @return \stdClass The created listing record.
+     */
+    public function create_listing(array $record = []): \stdClass {
+        global $DB;
+
+        if (empty($record['userid'])) {
+            $user = $this->datagenerator->create_user();
+            $record['userid'] = $user->id;
+        }
+
+        $record['title'] = $record['title'] ?? 'Libro de prueba';
+        $record['author'] = $record['author'] ?? 'Autor de prueba';
+        $record['description'] = $record['description'] ?? 'Descripción de prueba';
+        $record['descriptionformat'] = $record['descriptionformat'] ?? FORMAT_HTML;
+        $record['price'] = $record['price'] ?? 0;
+        $record['status'] = $record['status'] ?? 'available';
+        $record['timecreated'] = $record['timecreated'] ?? time();
+        $record['timemodified'] = $record['timemodified'] ?? $record['timecreated'];
+        $record['hidden'] = $record['hidden'] ?? 0;
+
+        $id = $DB->insert_record('local_chuspasocial_listing', (object) $record);
+
+        return $DB->get_record('local_chuspasocial_listing', ['id' => $id], '*', MUST_EXIST);
+    }
+
+    /**
      * Creates a reaction for testing.
      *
      * @param array $record Reaction data.
