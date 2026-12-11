@@ -91,7 +91,7 @@ class follow_persistent_test extends advanced_testcase {
 
         $follow = $this->create_test_follow($user->id, $followeduser->id);
 
-        $this->assertEquals($followeduser->id, $follow->get('followeduserid'));
+        $this->assertEquals($followeduser->id, $follow->get('itemid'));
     }
 
     /**
