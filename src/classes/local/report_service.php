@@ -42,8 +42,10 @@ class report_service {
     /**
      * Create a report and notify the moderators.
      *
-     * @param \stdClass $data Object with userid (reporter), itemtype, itemid and reason.
-     * @return \stdClass The created report, with the id of the reporter in userid.
+     * @param string $itemtype Type of content being reported.
+     * @param int $itemid ID of the content being reported.
+     * @param string $reason Reason provided by the reporter.
+     * @return int ID of the created report.
      * @throws invalid_parameter_exception When the item type is not valid.
      * @throws moodle_exception When the user already reported the same content.
      */
