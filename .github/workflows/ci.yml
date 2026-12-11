@@ -57,7 +57,7 @@ jobs:
 
       - name: Instalar moodle-plugin-ci
         run: |
-          composer global require moodlehq/moodle-plugin-ci
+          composer global require moodlehq/moodle-plugin-ci:^4 --no-interaction --no-progress
           echo "$HOME/.composer/vendor/bin" >> $GITHUB_PATH
 
       - name: Ejecutar phpcs

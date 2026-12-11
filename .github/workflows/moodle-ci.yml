@@ -63,6 +63,7 @@ jobs:
           php-version: '8.1'
           extensions: pgsql, mysqli, intl, mbstring, xml, zip, gd, curl, soap
           coverage: none
+          ini-values: max_input_vars=5000
 
       - name: Install moodle-plugin-ci
         run: |
