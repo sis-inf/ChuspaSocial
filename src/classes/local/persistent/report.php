@@ -29,13 +29,19 @@ use core\persistent;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class report extends persistent {
-
     /** @var string Nombre de la tabla asociada a esta clase. */
     const TABLE = 'local_chuspasocial_report';
 
+    /** Estado de un reporte nuevo que espera revisión. */
     const STATUS_PENDING = 'open';
+
+    /** Estado de un reporte revisado sin ocultar el contenido. */
     const STATUS_REVIEWED = 'reviewed';
+
+    /** Estado de un reporte descartado por moderación. */
     const STATUS_DISMISSED = 'dismissed';
+
+    /** Estado de un reporte cuya moderación ocultó el contenido. */
     const STATUS_ACTIONED = 'resolved';
 
     /**
@@ -75,13 +81,23 @@ class report extends persistent {
         ];
     }
 
+    /**
+     * Validate that the report status is supported.
+     *
+     * @param string $value Status to validate.
+     * @return bool|string True for a supported status, or an error message.
+     */
     protected function validate_status($value) {
-        if (!in_array($value, [
-            self::STATUS_PENDING,
-            self::STATUS_REVIEWED,
-            self::STATUS_DISMISSED,
-            self::STATUS_ACTIONED,
-        ], true)) {
+        if (!in_array(
+                $value,
+                [
+                    self::STATUS_PENDING,
+                    self::STATUS_REVIEWED,
+                    self::STATUS_DISMISSED,
+                    self::STATUS_ACTIONED,
+                ],
+                true
+        )) {
             return 'El estado del reporte no es válido.';
         }
 
