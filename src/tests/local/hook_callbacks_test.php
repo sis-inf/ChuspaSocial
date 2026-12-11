@@ -48,12 +48,13 @@ class hook_callbacks_test extends advanced_testcase {
     /**
      * Run the callback against a fresh primary navigation tree.
      *
-     * @return navigation_node
+     * @return \core\navigation\views\primary
      */
-    private function extend_navigation(): navigation_node {
-        $primaryview = navigation_node::create_root_node();
-        $hook = $this->createMock(primary_extend::class);
-        $hook->method('get_primaryview')->willReturn($primaryview);
+    private function extend_navigation(): \core\navigation\views\primary {
+        global $PAGE;
+
+        $primaryview = new \core\navigation\views\primary($PAGE);
+        $hook = new primary_extend($primaryview);
         hook_callbacks::extend_primary_navigation($hook);
         return $primaryview;
     }
