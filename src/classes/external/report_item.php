@@ -39,7 +39,6 @@ use local_chuspasocial\local\report_service;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class report_item extends external_api {
-
     /**
      * Describes the parameters of the function.
      *
@@ -112,10 +111,12 @@ class report_item extends external_api {
             $canview = false;
             foreach ($courses as $course) {
                 $coursecontext = \context_course::instance((int) $course->courseid, IGNORE_MISSING);
-                if ($coursecontext && (
-                    is_enrolled($coursecontext, $USER->id, '', true)
-                    || has_capability('moodle/course:view', $coursecontext)
-                )) {
+                if (
+                    $coursecontext && (
+                        is_enrolled($coursecontext, $USER->id, '', true)
+                        || has_capability('moodle/course:view', $coursecontext)
+                    )
+                ) {
                     $canview = true;
                     break;
                 }
