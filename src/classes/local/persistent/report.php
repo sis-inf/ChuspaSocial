@@ -33,10 +33,10 @@ class report extends persistent {
     /** @var string Nombre de la tabla asociada a esta clase. */
     const TABLE = 'local_chuspasocial_report';
 
-    const STATUS_PENDING = 0;
-    const STATUS_REVIEWED = 1;
-    const STATUS_DISMISSED = 2;
-    const STATUS_ACTIONED = 3;
+    const STATUS_PENDING = 'open';
+    const STATUS_REVIEWED = 'reviewed';
+    const STATUS_DISMISSED = 'dismissed';
+    const STATUS_ACTIONED = 'resolved';
 
     /**
      * Define las propiedades de la tabla local_chuspasocial_report.
@@ -59,7 +59,7 @@ class report extends persistent {
                 'type' => PARAM_TEXT,
             ],
             'status' => [
-                'type' => PARAM_INT,
+                'type' => PARAM_ALPHA,
                 'default' => self::STATUS_PENDING,
             ],
             'resolvedby' => [
