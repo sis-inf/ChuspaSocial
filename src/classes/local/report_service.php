@@ -1,5 +1,4 @@
 <?php
-
 // This file is part of Moodle - https://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
@@ -30,6 +29,7 @@ use core_user;
 use invalid_parameter_exception;
 use moodle_exception;
 use local_chuspasocial\local\persistent\report;
+
 /**
  * Service to create content reports and notify the moderators.
  *
