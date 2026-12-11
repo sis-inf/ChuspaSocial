@@ -1,4 +1,20 @@
 <?php
+
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 namespace local_chuspasocial\event;
 
 defined('MOODLE_INTERNAL') || die();
@@ -18,6 +34,7 @@ class post_deleted_test extends advanced_testcase {
      * Configuracion inicial antes de cada prueba.
      */
     protected function setUp(): void {
+        parent::setUp();
         $this->resetAfterTest();
     }
 
@@ -32,7 +49,7 @@ class post_deleted_test extends advanced_testcase {
         $this->preventResetByRollback();
 
         // Redirigir los eventos para poder capturarlos.
-        $this->redirectEvents();
+        $sink = $this->redirectEvents();
 
         // Crear un usuario de prueba.
         $user = $this->getDataGenerator()->create_user();
@@ -52,7 +69,7 @@ class post_deleted_test extends advanced_testcase {
         \local_chuspasocial\local\post_service::delete_post($postid);
 
         // Capturar los eventos disparados.
-        $events = $this->getEvents();
+        $events = $sink->get_events();
 
         // Filtrar solo los eventos post_deleted.
         $postdeletedevents = array_filter($events, function($e) {
@@ -75,7 +92,7 @@ class post_deleted_test extends advanced_testcase {
      */
     public function test_eliminar_post_inexistente_lanza_excepcion(): void {
         // Redirigir los eventos para poder comprobar que no se dispara ninguno.
-        $this->redirectEvents();
+        $sink = $this->redirectEvents();
 
         // Se espera la excepcion que lanza la capa de servicio al no encontrar la publicacion.
         $this->expectException(\dml_missing_record_exception::class);
@@ -84,7 +101,7 @@ class post_deleted_test extends advanced_testcase {
             \local_chuspasocial\local\post_service::delete_post(999999);
         } catch (\dml_missing_record_exception $exception) {
             // La publicacion no existia, por lo que no debe dispararse el evento post_deleted.
-            $this->assertEmpty($this->getEvents());
+            $this->assertEmpty($sink->get_events());
             throw $exception;
         }
     }
