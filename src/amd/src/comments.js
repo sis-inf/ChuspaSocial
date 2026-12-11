@@ -132,18 +132,15 @@ export const init = () => {
             input.focus();
 
             return null;
-        }).catch((error) => {
+        }).catch(async (error) => {
             input.disabled = false;
 
-            return getString('errorsavingrequest', 'error').then((message) => {
+            try {
+                const message = await getString('errorsavingrequest', 'error');
                 showError(section, message);
-
-                return null;
-            }).catch(() => {
+            } catch {
                 showError(section, (error && error.message) || '');
-
-                return null;
-            });
+            }
         });
     });
 };
