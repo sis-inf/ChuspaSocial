@@ -106,7 +106,7 @@ jobs:
 
       - name: Run mustache
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci mustache --moodle ./moodle ./plugin/src
+        run: moodle-plugin-ci mustache --moodle ./moodle ./moodle/local/chuspasocial
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
@@ -124,13 +124,14 @@ jobs:
 
       - name: Validate upgrade savepoints
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci savepoints --moodle ./moodle ./plugin/src
+        run: moodle-plugin-ci savepoints ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Run grunt
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci grunt --moodle ./moodle --max-lint-warnings 0 ./plugin/src
+        run: moodle-plugin-ci grunt --max-lint-warnings 0 ./local/chuspasocial
+        working-directory: ./moodle
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
