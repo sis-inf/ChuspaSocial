@@ -63,6 +63,7 @@ jobs:
           php-version: '8.1'
           extensions: pgsql, mysqli, intl, mbstring, xml, zip, gd, curl, soap
           coverage: none
+          ini-values: max_input_vars=5000
 
       - name: Install moodle-plugin-ci
         run: |
@@ -83,6 +84,12 @@ jobs:
             --db-name=moodle
         env:
           DB: ${{ matrix.db-type }}
+          MOODLE_BRANCH: MOODLE_405_STABLE
+
+      - name: Run PHPUnit
+        if: ${{ !cancelled() }}
+        run: moodle-plugin-ci phpunit --moodle ./moodle --fail-on-warning ./plugin/src
+        env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Run phplint
