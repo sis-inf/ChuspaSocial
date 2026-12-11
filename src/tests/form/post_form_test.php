@@ -77,7 +77,6 @@ final class post_form_test extends advanced_testcase {
 
         $errors = $form->validation(['content' => ['text' => '']], []);
 
-        $this->assertDebuggingCalled();
         $this->assertArrayHasKey('content', $errors);
     }
 
@@ -90,7 +89,6 @@ final class post_form_test extends advanced_testcase {
 
         $errors = $form->validation(['content' => ['text' => '   ']], []);
 
-        $this->assertDebuggingCalled();
         $this->assertArrayHasKey('content', $errors);
     }
 
@@ -103,7 +101,6 @@ final class post_form_test extends advanced_testcase {
 
         $errors = $form->validation(['content' => ['text' => '<p></p>']], []);
 
-        $this->assertDebuggingCalled();
         $this->assertArrayHasKey('content', $errors);
     }
 
@@ -116,7 +113,6 @@ final class post_form_test extends advanced_testcase {
 
         $errors = $form->validation(['content' => ['text' => ' &nbsp; ']], []);
 
-        $this->assertDebuggingCalled();
         $this->assertArrayHasKey('content', $errors);
     }
 
@@ -139,8 +135,6 @@ final class post_form_test extends advanced_testcase {
         $this->resetAfterTest();
         $form = $this->create_post_form(['courseid' => 42]);
 
-        $this->assertDebuggingCalledCount(3);
-
         $quickform = $this->get_post_quickform($form);
         $courseid = $quickform->getElementValue('courseid');
 
@@ -153,8 +147,6 @@ final class post_form_test extends advanced_testcase {
     public function test_courseid_hidden_field_defaults_to_zero(): void {
         $this->resetAfterTest();
         $form = $this->create_post_form(['can_post_announcement' => true]);
-
-        $this->assertDebuggingCalledCount(4);
 
         $quickform = $this->get_post_quickform($form);
         $courseid = $quickform->getElementValue('courseid');
@@ -169,14 +161,10 @@ final class post_form_test extends advanced_testcase {
         $this->resetAfterTest();
 
         $formallowed = $this->create_post_form(['courseid' => 0, 'can_post_announcement' => true]);
-        $this->assertDebuggingCalledCount(4);
-
         $quickformallowed = $this->get_post_quickform($formallowed);
         $this->assertTrue($quickformallowed->elementExists('announcement'));
 
         $formdenied = $this->create_post_form(['courseid' => 0, 'can_post_announcement' => false]);
-        $this->assertDebuggingCalledCount(3);
-
         $quickformdenied = $this->get_post_quickform($formdenied);
         $this->assertFalse($quickformdenied->elementExists('announcement'));
     }
