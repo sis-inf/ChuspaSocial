@@ -5,16 +5,13 @@
  */
 
 
-.local-chuspasocial {
-}
-
 /* Regla: focus-visible para los botones con clase local-chuspasocial */
 .local-chuspasocial:focus-visible,
 button.local-chuspasocial:focus-visible,
 .btn.local-chuspasocial:focus-visible {
     outline: 3px solid var(--primary, #0f6cbf);
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px var(--white, #ffffff);
+    box-shadow: 0 0 0 2px var(--white, #fff);
 }
 
 /* Regla: anuncios oficiales con borde izquierdo del color del tema y fondo suave */
