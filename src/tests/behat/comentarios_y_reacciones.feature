@@ -17,7 +17,7 @@ Feature: Comments and reactions on a publication with AJAX
   Scenario: A student adds a comment to an existing publication
     Given I should see "No comments yet"
     When I set the field "Write a comment..." to "Comentario desde AJAX"
-    And I press the "enter" key in the "Write a comment..." "field"
+    And I press key "13" in "Write a comment..." "field"
     Then I should see "Comentario desde AJAX"
     And I should not see "No comments yet"
 
@@ -30,7 +30,7 @@ Feature: Comments and reactions on a publication with AJAX
 
   Scenario: The comment and the reaction are kept after reloading the page
     Given I set the field "Write a comment..." to "Comentario persistente"
-    And I press the "enter" key in the "Write a comment..." "field"
+    And I press key "13" in "Write a comment..." "field"
     And I should see "Comentario persistente"
     And I click on "React to posts" "button"
     And I should see "1" in the "[data-region='reaction-count']" "css_element"
