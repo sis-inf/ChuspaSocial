@@ -65,6 +65,12 @@ jobs:
           coverage: none
           ini-values: max_input_vars=5000
 
+      - name: Configure locale for PHPUnit
+        run: |
+          sudo locale-gen en_AU.UTF-8
+          echo "LANG=en_AU.UTF-8" >> "$GITHUB_ENV"
+          echo "LC_ALL=en_AU.UTF-8" >> "$GITHUB_ENV"
+
       - name: Install moodle-plugin-ci
         run: |
           composer create-project -n --no-dev --prefer-dist \
