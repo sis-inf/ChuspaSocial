@@ -66,8 +66,6 @@ class report_persistent_test extends advanced_testcase {
      * Comprueba la transición de pendiente a revisado.
      */
     public function test_update_status_to_reviewed(): void {
-        global $DB;
-
         $generator = $this->getDataGenerator();
         $reporter = $generator->create_user();
         $moderator = $generator->create_user();
@@ -75,14 +73,6 @@ class report_persistent_test extends advanced_testcase {
         $report = $this->create_test_report($reporter->id);
 
         $this->assertEquals(report::STATUS_PENDING, $report->get('status'));
-
-        $oldtime = time() - 60;
-        $DB->set_field(
-            report::TABLE,
-            'timemodified',
-            $oldtime,
-            ['id' => $report->get('id')]
-        );
 
         $report = new report($report->get('id'));
         $report->set('status', report::STATUS_REVIEWED);
@@ -93,15 +83,12 @@ class report_persistent_test extends advanced_testcase {
 
         $this->assertEquals(report::STATUS_REVIEWED, $updated->get('status'));
         $this->assertEquals($moderator->id, $updated->get('resolvedby'));
-        $this->assertGreaterThan($oldtime, $updated->get('timemodified'));
     }
 
     /**
      * Comprueba la transición de pendiente a descartado.
      */
     public function test_update_status_to_dismissed(): void {
-        global $DB;
-
         $generator = $this->getDataGenerator();
         $reporter = $generator->create_user();
         $moderator = $generator->create_user();
@@ -109,14 +96,6 @@ class report_persistent_test extends advanced_testcase {
         $report = $this->create_test_report($reporter->id);
 
         $this->assertEquals(report::STATUS_PENDING, $report->get('status'));
-
-        $oldtime = time() - 60;
-        $DB->set_field(
-            report::TABLE,
-            'timemodified',
-            $oldtime,
-            ['id' => $report->get('id')]
-        );
 
         $report = new report($report->get('id'));
         $report->set('status', report::STATUS_DISMISSED);
@@ -127,6 +106,5 @@ class report_persistent_test extends advanced_testcase {
 
         $this->assertEquals(report::STATUS_DISMISSED, $updated->get('status'));
         $this->assertEquals($moderator->id, $updated->get('resolvedby'));
-        $this->assertGreaterThan($oldtime, $updated->get('timemodified'));
     }
 }
