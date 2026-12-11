@@ -37,6 +37,14 @@ use advanced_testcase;
  */
 final class post_exporter_test extends advanced_testcase {
     /**
+     * Reset Moodle state between exporter tests.
+     */
+    protected function setUp(): void {
+        parent::setUp();
+        $this->resetAfterTest();
+    }
+
+    /**
      * Creates the data of a post to be exported.
      *
      * @param int $userid Author of the post.
