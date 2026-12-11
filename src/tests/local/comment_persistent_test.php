@@ -8,7 +8,8 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle. If not, see <https://www.gnu.org/licenses/>.
@@ -27,7 +28,6 @@ use advanced_testcase;
  * @covers     \local_chuspasocial\local\persistent\comment
  */
 class comment_persistent_test extends advanced_testcase {
-
     protected function setUp(): void {
         parent::setUp();
         $this->resetAfterTest();
@@ -64,8 +64,11 @@ class comment_persistent_test extends advanced_testcase {
      * @param string $content Contenido del comentario.
      * @return comment
      */
-    private function create_test_comment(int $userid, int $postid,
-            string $content = 'Comentario de prueba'): comment {
+    private function create_test_comment(
+        int $userid,
+        int $postid,
+        string $content = 'Comentario de prueba'
+    ): comment {
         $record = new \stdClass();
         $record->userid = $userid;
         $record->postid = $postid;
