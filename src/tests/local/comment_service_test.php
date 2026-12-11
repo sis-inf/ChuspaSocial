@@ -32,6 +32,7 @@ class comment_service_test extends advanced_testcase {
      * Configuracion previa a cada test.
      */
     protected function setUp(): void {
+        parent::setUp();
         $this->resetAfterTest();
     }
 
@@ -91,7 +92,7 @@ class comment_service_test extends advanced_testcase {
         $user = $this->getDataGenerator()->create_user();
 
         $this->expectException(\moodle_exception::class);
-        comment_service::add_comment(999999, $user->id, 'Comentario');
+        comment_service::add_comment(999999, 'Comentario');
     }
 
     /**
@@ -102,10 +103,11 @@ class comment_service_test extends advanced_testcase {
         $autor = $generator->create_user();
         $comentarista = $generator->create_user();
         $postid = $this->crear_post($autor->id);
+        $this->setUser($comentarista);
 
         $sink = $this->redirectMessages();
 
-        comment_service::add_comment($postid, $comentarista->id, 'Hola');
+        comment_service::add_comment($postid, 'Hola');
 
         $mensajes = $sink->get_messages();
         $this->assertCount(1, $mensajes);
@@ -159,7 +161,9 @@ class comment_service_test extends advanced_testcase {
         global $DB;
 
         $generator = $this->getDataGenerator()->get_plugin_generator('local_chuspasocial');
-        $post = $generator->create_post();
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
+        $post = $generator->create_post(['userid' => $user->id]);
         $postid = $post->get('id');
 
         $reciente = $generator->create_comment(['postid' => $postid, 'content' => 'Reciente']);
