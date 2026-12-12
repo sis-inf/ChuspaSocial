@@ -1,0 +1,92 @@
+# ChuspaSocial - entorno local de desarrollo y QA: Moodle 4.5 LTS + MariaDB
+#
+# SOLO PARA LABORATORIO. Las credenciales de este archivo son de ejemplo y
+# no deben usarse en produccion.
+#
+# URL local de acceso (puerto por defecto 8000, ver MOODLE_PORT):
+#   Moodle:       http://localhost:8000
+#   ChuspaSocial: http://localhost:8000/local/chuspasocial/index.php
+#
+# Credenciales de laboratorio:
+#   Moodle (administrador): usuario admin / clave Admin123!
+#   MariaDB (aplicacion):   usuario moodle / clave moodle (base moodle)
+#   MariaDB (root):         usuario root / clave root
+#
+# Variables (todas opcionales; se pueden exportar en la terminal o definir
+# en un archivo .env local que NO se debe subir al repositorio):
+#   MOODLE_PORT        Puerto web en el equipo.        Por defecto: 8000
+#   MOODLE_CODE_PATH   Carpeta con Moodle 4.5 clonado. Por defecto: ../moodle
+#   DB_PORT            Puerto de MariaDB en el equipo. Por defecto: 3307
+#   DB_NAME            Nombre de la base de datos.     Por defecto: moodle
+#   DB_USER            Usuario de la base de datos.    Por defecto: moodle
+#   DB_PASSWORD        Clave de ese usuario.           Por defecto: moodle
+#   DB_ROOT_PASSWORD   Clave de root de MariaDB.       Por defecto: root
+# Los puertos por defecto (8000 y 3307) evitan chocar con Laragon o XAMPP,
+# que usan 80 y 3306.
+#
+# Primer uso (una sola vez):
+#   1) Clonar Moodle 4.5 junto a la carpeta de este repositorio:
+#        git -c core.autocrlf=false clone --branch MOODLE_405_STABLE \
+#          --depth 1 https://github.com/moodle/moodle.git ../moodle
+#   2) Levantar los servicios:
+#        docker compose up -d
+#   3) Instalar Moodle (crea config.php dentro de la carpeta de Moodle).
+#      En PowerShell, escribe el comando en una sola linea, sin las \ .
+#      Si cambias MOODLE_PORT, --wwwroot debe usar ese mismo puerto.
+#        docker compose exec -u www-data moodle php admin/cli/install.php \
+#          --lang=es --wwwroot=http://localhost:8000 \
+#          --dataroot=/var/www/moodledata --dbtype=mariadb \
+#          --dbhost=mariadb --dbname=moodle --dbuser=moodle \
+#          --dbpass=moodle --fullname="ChuspaSocial Dev" \
+#          --shortname=chuspa --adminpass=Admin123! \
+#          --adminemail=admin@example.com --agree-license --non-interactive
+#
+# Uso diario:
+#   docker compose stop        Detiene los contenedores y conserva los datos.
+#   docker compose start       Los vuelve a iniciar.
+#   docker compose down -v     Borra contenedores y volumenes (base de datos y
+#                              moodledata). Para reinstalar, borra tambien
+#                              config.php de la carpeta de Moodle.
+
+services:
+  mariadb:
+    image: mariadb:10.11
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      MARIADB_DATABASE: ${DB_NAME:-moodle}
+      MARIADB_USER: ${DB_USER:-moodle}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-moodle}
+    ports:
+      - "127.0.0.1:${DB_PORT:-3307}:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # Imagen oficial de Moodle HQ con PHP 8.2 y Apache (sin el codigo de
+  # Moodle): el codigo se monta desde MOODLE_CODE_PATH (Moodle 4.5 LTS) y el
+  # plugin desde ./src.
+  moodle:
+    image: moodlehq/moodle-php-apache:8.2
+    restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    ports:
+      - "${MOODLE_PORT:-8000}:80"
+    volumes:
+      - ${MOODLE_CODE_PATH:-../moodle}:/var/www/html
+      - ./src:/var/www/html/local/chuspasocial
+      - moodledata:/var/www/moodledata
+
+volumes:
+  mariadb_data:
+  moodledata:
