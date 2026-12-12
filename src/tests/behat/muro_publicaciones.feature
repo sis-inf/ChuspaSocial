@@ -65,6 +65,16 @@ Feature: Publications on the general wall and on course walls
     And I should not see "Publicacion solo para Curso 1"
     And I should not see "Post content"
 
+  Scenario: A user who is not enrolled in a course cannot open its wall page directly
+    # The Wall link is shown to anyone with the view capability, enrolled or not, and it points to
+    # course.php?id=<course id>. An administrator is not enrolled in Curso 1, so following the link
+    # reaches course.php directly without hardcoding the course id.
+    Given I log in as "admin"
+    And I am on "Curso 1" course homepage
+    When I follow "Wall"
+    Then I should see "More information about this error"
+    And I should not see "Post content"
+
   @javascript
   Scenario: A post on one course wall is not shown on the wall of another course
     Given I log in as "student1"
