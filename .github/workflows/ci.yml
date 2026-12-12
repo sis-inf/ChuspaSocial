@@ -163,8 +163,13 @@ jobs:
           echo "  1. Divide los cambios en PRs separados, uno por archivo."
           echo "  2. O vuelve a tu rama y mueve los archivos sobrantes a otra rama."
           exit 1
+
+  verificar-amd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
       - name: Verificar módulos AMD compilados
-        if: ${{ !cancelled() }}
         shell: bash
         run: |
           shopt -s nullglob
