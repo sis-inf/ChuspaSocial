@@ -29,11 +29,6 @@ jobs:
         php: ['8.1', '8.2', '8.3']
         moodle-branch: ['MOODLE_405_STABLE']
         database: ['pgsql', 'mariadb']
-        exclude:
-          - php: '8.1'
-            database: 'mariadb'
-          - php: '8.2'
-            database: 'pgsql'
 
     services:
       postgres:
@@ -75,26 +70,21 @@ jobs:
           ini-values: max_input_vars=5000
           coverage: none
 
-      - name: Verificar estructura de plugin en src/
-        id: check_plugin
+      - name: Validar existencia obligatoria de src/version.php
         shell: bash
         run: |
-          if [ -f "src/version.php" ]; then
-            echo "has_plugin=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_plugin=false" >> "$GITHUB_OUTPUT"
-            echo "Aviso: src/version.php aún no existe; se omite instalación de plugin hasta agregar código PHP."
+          if [ ! -f "src/version.php" ]; then
+            echo "Error: src/version.php no existe en el repositorio."
+            exit 1
           fi
 
       - name: Instalar moodle-plugin-ci
-        if: steps.check_plugin.outputs.has_plugin == 'true'
         run: |
           composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
-          echo "$GITHUB_WORKSPACE/ci/bin" >> $GITHUB_PATH
-          echo "$GITHUB_WORKSPACE/ci/vendor/bin" >> $GITHUB_PATH
+          echo "$GITHUB_WORKSPACE/ci/bin" >> "$GITHUB_PATH"
+          echo "$GITHUB_WORKSPACE/ci/vendor/bin" >> "$GITHUB_PATH"
 
       - name: Instalar Moodle y dependencias
-        if: steps.check_plugin.outputs.has_plugin == 'true'
         run: |
           moodle-plugin-ci install --plugin src --db-host=127.0.0.1
         env:
@@ -102,23 +92,23 @@ jobs:
           MOODLE_BRANCH: ${{ matrix.moodle-branch }}
 
       - name: PHP Lint (phplint)
-        if: steps.check_plugin.outputs.has_plugin == 'true'
         run: moodle-plugin-ci phplint
 
-      - name: Moodle Coding Style (phpcs / moodle-cs)
-        if: steps.check_plugin.outputs.has_plugin == 'true'
+      - name: Moodle Coding Style (phpcs)
         run: moodle-plugin-ci phpcs --standard=moodle
 
-      - name: Validar estructura e install.xml (validate)
-        if: steps.check_plugin.outputs.has_plugin == 'true'
+      - name: Validar estructura e install.xml (validate y xmllint)
+        shell: bash
         run: |
           moodle-plugin-ci validate
-          if [ -f "src/db/install.xml" ]; then
-            xmllint --noout src/db/install.xml
+          if [ ! -f "src/db/install.xml" ]; then
+            echo "Error: src/db/install.xml no existe."
+            exit 1
           fi
+          xmllint --noout src/db/install.xml
 
-      - name: Validar assets con Grunt (si aplica)
-        if: steps.check_plugin.outputs.has_plugin == 'true'
+      - name: Validar assets con Grunt (cuando corresponda)
+        shell: bash
         run: |
           if [ -d "src/amd/src" ] || [ -f "src/Gruntfile.js" ]; then
             moodle-plugin-ci grunt
@@ -127,5 +117,4 @@ jobs:
           fi
 
       - name: Ejecutar pruebas unitarias (PHPUnit)
-        if: steps.check_plugin.outputs.has_plugin == 'true'
         run: moodle-plugin-ci phpunit
