@@ -59,7 +59,7 @@ La incidencia correspondía al entorno local de pruebas y no al comportamiento f
 | SOC-CRS-05 | La publicación del Curso A no aparece en el Curso B. | Pasa | SOC-CRS-05.png | — |
 | SOC-CRS-06 | El formulario del estudiante no muestra la casilla de anuncio oficial. | Pasa | SOC-CRS-06.png | — |
 | SOC-CRS-07 | El docente dispone de la casilla para marcar anuncios oficiales. | Pasa | SOC-CRS-07.png | — |
-| SOC-CRS-08 | Capacidad postannouncement denegada y cero anuncios del estudiante. No se ejecutó la variante de solicitud manipulada. | Pasa | SOC-CRS-06.png, SOC-CRS-08-permisos.txt | — |
+| SOC-CRS-08 | Se verificó la ausencia de la casilla de anuncio oficial, la capacidad postannouncement denegada y cero anuncios del estudiante. La variante de solicitud manipulada no fue ejecutada. | Bloqueado (ejecución parcial) | SOC-CRS-06.png, SOC-CRS-08-permisos.txt | — |
 | SOC-CRS-09 | El anuncio se almacena como type=post en lugar de type=announcement. | Falla | SOC-CRS-09.png, SOC-CRS-09-registros.txt | #1604 |
 | SOC-CRS-10 | La publicación B aparece antes que la publicación A. | Pasa | SOC-CRS-10.png | — |
 | SOC-CRS-11 | Ambos envíos inválidos son rechazados y existen cero publicaciones vacías. | Pasa | SOC-CRS-11-vacio.png, SOC-CRS-11-espacios.png, SOC-CRS-11-registros.txt | — |
@@ -85,22 +85,31 @@ La incidencia correspondía al entorno local de pruebas y no al comportamiento f
 **Bug reportado:**
 - Issue **#1604**: los anuncios oficiales del docente se guardan como publicaciones normales.
 
-## Limitación documentada en SOC-CRS-08
+## Ejecución parcial de SOC-CRS-08
 
-En el caso SOC-CRS-08 se verificó que:
+### Comprobaciones ejecutadas
 
-- el estudiante no ve la opción de anuncio oficial en la interfaz;
-- la capacidad `local/chuspasocial:postannouncement` está denegada;
-- el estudiante no tiene registros de publicaciones de tipo `announcement`.
+- El estudiante no visualiza la casilla de anuncio oficial.
+- La capacidad `local/chuspasocial:postannouncement` está denegada.
+- No existen publicaciones de tipo `announcement` asociadas al estudiante.
 
-No se ejecutó una solicitud HTTP manipulada para forzar el envío manual del campo de anuncio, por lo que esa variante queda documentada como no ejecutada dentro de esta corrida manual.
+### Comprobación pendiente
+
+- Verificar el comportamiento ante una solicitud manipulada.
+
+Esta variante no fue ejecutada, por lo que no se dispone de evidencia suficiente para confirmar su resultado.
+
+**Estado final:** Bloqueado (ejecución parcial).
 
 ## Resumen final
 
-- **Total de casos evaluados:** 12
-- **Casos aprobados:** 11
+- **Total de casos registrados:** 12
+- **Casos aprobados:** 10
 - **Casos fallidos:** 1
-- **Casos bloqueados:** 0
+- **Casos bloqueados:** 1
+
+El caso SOC-CRS-08 fue ejecutado parcialmente y
+mantiene una variante pendiente de verificación.
 
 ## Archivos modificados en esta ejecución
 
