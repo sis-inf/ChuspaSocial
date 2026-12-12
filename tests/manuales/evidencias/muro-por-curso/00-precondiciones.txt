@@ -1,0 +1,38 @@
+===== ISSUE #1461 =====
+Fecha: 2026-12-12T02:39:15+00:00
+
+Usuario: estudiante_a
+Curso: 3
+Matricula activa: SI
+post: SI
+postannouncement: NO
+
+Usuario: estudiante_a
+Curso: 4
+Matricula activa: NO
+post: SI
+postannouncement: NO
+
+Usuario: estudiante_b
+Curso: 3
+Matricula activa: NO
+post: SI
+postannouncement: NO
+
+Usuario: estudiante_b
+Curso: 4
+Matricula activa: SI
+post: SI
+postannouncement: NO
+
+Usuario: docente_muro
+Curso: 3
+Matricula activa: SI
+post: SI
+postannouncement: SI
+
+Usuario: docente_muro
+Curso: 4
+Matricula activa: SI
+post: SI
+postannouncement: SI

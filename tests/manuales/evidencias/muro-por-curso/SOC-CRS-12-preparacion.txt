@@ -1,0 +1,28 @@
+===== SOC-CRS-12 =====
+Usuario: docente_muro
+Curso: 3
+Publicaciones iniciales: 4
+Publicaciones por crear: 17
+
+CREADA: ID 8 | Prueba SOC-CRS-12: publicacion adicional 01.
+CREADA: ID 9 | Prueba SOC-CRS-12: publicacion adicional 02.
+CREADA: ID 10 | Prueba SOC-CRS-12: publicacion adicional 03.
+CREADA: ID 11 | Prueba SOC-CRS-12: publicacion adicional 04.
+CREADA: ID 12 | Prueba SOC-CRS-12: publicacion adicional 05.
+CREADA: ID 13 | Prueba SOC-CRS-12: publicacion adicional 06.
+CREADA: ID 14 | Prueba SOC-CRS-12: publicacion adicional 07.
+CREADA: ID 15 | Prueba SOC-CRS-12: publicacion adicional 08.
+CREADA: ID 16 | Prueba SOC-CRS-12: publicacion adicional 09.
+CREADA: ID 17 | Prueba SOC-CRS-12: publicacion adicional 10.
+CREADA: ID 18 | Prueba SOC-CRS-12: publicacion adicional 11.
+CREADA: ID 19 | Prueba SOC-CRS-12: publicacion adicional 12.
+CREADA: ID 20 | Prueba SOC-CRS-12: publicacion adicional 13.
+CREADA: ID 21 | Prueba SOC-CRS-12: publicacion adicional 14.
+CREADA: ID 22 | Prueba SOC-CRS-12: publicacion adicional 15.
+CREADA: ID 23 | Prueba SOC-CRS-12: publicacion adicional 16.
+CREADA: ID 24 | Prueba SOC-CRS-12: publicacion adicional 17.
+
+===== RESULTADO =====
+Publicaciones iniciales: 4
+Publicaciones finales: 21
+Precondicion: CUMPLIDA

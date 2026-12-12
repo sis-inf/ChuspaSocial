@@ -1,0 +1,4 @@
+===== SOC-CRS-11 =====
+ID: 4 | Contenido: Prueba SOC-CRS-04: material de estudio de la materia.
+Total de publicaciones: 1
+Publicaciones vacias: 0
