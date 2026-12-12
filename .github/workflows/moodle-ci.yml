@@ -1,0 +1,131 @@
+name: Moodle CI
+
+on:
+  push:
+    branches:
+      - dev
+    paths:
+      - 'src/**'
+      - 'tests/automatizados/**'
+      - '.github/workflows/moodle-ci.yml'
+  pull_request:
+    branches:
+      - dev
+    paths:
+      - 'src/**'
+      - 'tests/automatizados/**'
+      - '.github/workflows/moodle-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  moodle-ci:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3']
+        moodle-branch: ['MOODLE_405_STABLE']
+        database: ['pgsql', 'mariadb']
+        exclude:
+          - php: '8.1'
+            database: 'mariadb'
+          - php: '8.2'
+            database: 'pgsql'
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ''
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_ROOT_HOST: '%'
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, mysqli, pgsql, pdo_pgsql, pdo_mysql, gd, intl, xml, zip, soap, curl
+          ini-values: max_input_vars=5000
+          coverage: none
+
+      - name: Verificar estructura de plugin en src/
+        id: check_plugin
+        shell: bash
+        run: |
+          if [ -f "src/version.php" ]; then
+            echo "has_plugin=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_plugin=false" >> "$GITHUB_OUTPUT"
+            echo "Aviso: src/version.php aún no existe; se omite instalación de plugin hasta agregar código PHP."
+          fi
+
+      - name: Instalar moodle-plugin-ci
+        if: steps.check_plugin.outputs.has_plugin == 'true'
+        run: |
+          composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
+          echo "$GITHUB_WORKSPACE/ci/bin" >> $GITHUB_PATH
+          echo "$GITHUB_WORKSPACE/ci/vendor/bin" >> $GITHUB_PATH
+
+      - name: Instalar Moodle y dependencias
+        if: steps.check_plugin.outputs.has_plugin == 'true'
+        run: |
+          moodle-plugin-ci install --plugin src --db-host=127.0.0.1
+        env:
+          DB: ${{ matrix.database }}
+          MOODLE_BRANCH: ${{ matrix.moodle-branch }}
+
+      - name: PHP Lint (phplint)
+        if: steps.check_plugin.outputs.has_plugin == 'true'
+        run: moodle-plugin-ci phplint
+
+      - name: Moodle Coding Style (phpcs / moodle-cs)
+        if: steps.check_plugin.outputs.has_plugin == 'true'
+        run: moodle-plugin-ci phpcs --standard=moodle
+
+      - name: Validar estructura e install.xml (validate)
+        if: steps.check_plugin.outputs.has_plugin == 'true'
+        run: |
+          moodle-plugin-ci validate
+          if [ -f "src/db/install.xml" ]; then
+            xmllint --noout src/db/install.xml
+          fi
+
+      - name: Validar assets con Grunt (si aplica)
+        if: steps.check_plugin.outputs.has_plugin == 'true'
+        run: |
+          if [ -d "src/amd/src" ] || [ -f "src/Gruntfile.js" ]; then
+            moodle-plugin-ci grunt
+          else
+            echo "No hay fuentes AMD/Grunt en src/, se omite grunt."
+          fi
+
+      - name: Ejecutar pruebas unitarias (PHPUnit)
+        if: steps.check_plugin.outputs.has_plugin == 'true'
+        run: moodle-plugin-ci phpunit
