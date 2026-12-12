@@ -1,0 +1,8 @@
+===== SOC-CRS-09 =====
+ID: 5
+Usuario: 5
+Curso: 3
+Contenido: Prueba SOC-CRS-09: anuncio oficial de la materia.
+Tipo esperado: announcement
+Tipo obtenido: post
+Resultado: FALLA

@@ -1,0 +1,6 @@
+===== SOC-CRS-08 =====
+Usuario: estudiante_a
+Curso: 3
+post: PERMITIDO
+postannouncement: DENEGADO
+Anuncios oficiales del estudiante: 0
