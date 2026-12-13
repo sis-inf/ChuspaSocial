@@ -63,6 +63,13 @@ jobs:
           php-version: '8.1'
           extensions: pgsql, mysqli, intl, mbstring, xml, zip, gd, curl, soap
           coverage: none
+          ini-values: max_input_vars=5000
+
+      - name: Configure locale for PHPUnit
+        run: |
+          sudo locale-gen en_AU.UTF-8
+          echo "LANG=en_AU.UTF-8" >> "$GITHUB_ENV"
+          echo "LC_ALL=en_AU.UTF-8" >> "$GITHUB_ENV"
 
       - name: Install moodle-plugin-ci
         run: |
@@ -73,6 +80,7 @@ jobs:
           echo "$GITHUB_WORKSPACE/ci/vendor/bin" >> "$GITHUB_PATH"
 
       - name: Install Moodle and plugin
+        id: install
         run: |
           moodle-plugin-ci install \
             --plugin ./plugin/src \
@@ -85,47 +93,51 @@ jobs:
           DB: ${{ matrix.db-type }}
           MOODLE_BRANCH: MOODLE_405_STABLE
 
+      - name: Run PHPUnit
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: moodle-plugin-ci phpunit --moodle ./moodle --fail-on-warning ./plugin/src
+        env:
+          MOODLE_BRANCH: MOODLE_405_STABLE
+
       - name: Run phplint
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: moodle-plugin-ci phplint ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Run mustache
-        if: ${{ !cancelled() }}
-        run: moodle-plugin-ci mustache ./plugin/src
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: moodle-plugin-ci mustache --moodle ./moodle ./moodle/local/chuspasocial
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Run phpdoc
-        if: ${{ !cancelled() }}
-        run: moodle-plugin-ci phpdoc --max-warnings 0 ./plugin/src
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: moodle-plugin-ci phpdoc --moodle ./moodle --max-warnings 0 ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Validate plugin structure
-        if: ${{ !cancelled() }}
-        run: moodle-plugin-ci validate ./plugin/src
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: moodle-plugin-ci validate --moodle ./moodle ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Validate upgrade savepoints
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: moodle-plugin-ci savepoints ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Run grunt
-        if: ${{ !cancelled() }}
-        run: moodle-plugin-ci grunt --max-lint-warnings 0 ./plugin/src
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: moodle-plugin-ci grunt --max-lint-warnings 0 ./local/chuspasocial
+        working-directory: ./moodle
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
 
       - name: Run behat
-        if: ${{ !cancelled() }}
-        run: moodle-plugin-ci behat --profile chrome ./plugin/src
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: moodle-plugin-ci behat --moodle ./moodle --profile chrome ./plugin/src
         env:
           MOODLE_BRANCH: MOODLE_405_STABLE
-
-
-
