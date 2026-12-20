@@ -66,10 +66,17 @@ Feature: Publications on the general wall and on course walls
     And I should not see "Post content"
 
   Scenario: A user who is not enrolled in a course cannot open its wall page directly
-    # The Wall link is shown to anyone with the view capability, enrolled or not, and it points to
-    # course.php?id=<course id>. An administrator is not enrolled in Curso 1, so following the link
-    # reaches course.php directly without hardcoding the course id.
-    Given I log in as "admin"
+    # The Wall link points to course.php?id=<course id> and is shown on every course page. A user
+    # with no enrolment cannot normally reach a course page, so the account gets a role assignment
+    # in Curso 1 (not an enrolment) that lets it see the course. Following the link reaches
+    # course.php directly without hardcoding the course id.
+    Given the following "users" exist:
+      | username | firstname | lastname | email                |
+      | visitor1 | Visitor   | One      | visitor1@example.com |
+    And the following "role assigns" exist:
+      | user     | role    | contextlevel | reference |
+      | visitor1 | manager | Course       | CURSO1    |
+    And I log in as "visitor1"
     And I am on "Curso 1" course homepage
     When I follow "Wall"
     Then I should see "More information about this error"
