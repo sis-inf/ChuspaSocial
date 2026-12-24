@@ -20,7 +20,7 @@
  * @package    local_chuspasocial
  * @category   test
  * @copyright  2026 sis-inf
- * @license    http://gnu.org GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace local_chuspasocial\local;
@@ -35,7 +35,7 @@ use advanced_testcase;
  * @package    local_chuspasocial
  * @category   test
  * @copyright  2026 sis-inf
- * @license    http://gnu.org GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_chuspasocial\local\listing_service::delete_listing
  */
 class listing_service_test extends advanced_testcase {
