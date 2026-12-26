@@ -1,0 +1,2 @@
+[invitado] GET http://localhost:8084/my/ -> HTTP 200 | titulo: Área personal (Invitado) | chuspaqa | navegación principal: Página Principal | Calendario | Más
+[invitado] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Lo sentimos, pero no tiene los permisos para hacer esto (Ver ChuspaSocial). Más información sobre este error

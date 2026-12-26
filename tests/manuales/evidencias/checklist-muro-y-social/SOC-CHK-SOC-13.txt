@@ -1,0 +1,5 @@
+[soc1367_a] GET http://localhost:8084/course/view.php?id=2 -> HTTP 200 | titulo: Curso: Curso Social A | chuspaqa
+[soc1367_a] Publicar «SOC1367 Curso A» en /local/chuspasocial/course.php?id=2 -> http://localhost:8084/local/chuspasocial/course.php?id=2 HTTP 200 | validación: sin errores
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/course.php?id=2 -> HTTP 200 | titulo: Curso Social A | chuspaqa | recarga
+[soc1367_a] Publicaciones visibles: 1
+#6 Estudiante Alfa (25 de diciembre de 2026, 13:39): SOC1367 Curso A | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.

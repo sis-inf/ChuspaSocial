@@ -1,0 +1,6 @@
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | tras recargar: contador 0, aria-pressed=false
+[soc1367_a] antes: contador 0, aria-pressed=false; tras pulsar: contador 0, aria-pressed=false; peticiones AJAX: 0
+[soc1367_docente] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | tras recargar: contador 0, aria-pressed=false
+[soc1367_docente] antes: contador 0, aria-pressed=false; tras pulsar: contador 0, aria-pressed=false; peticiones AJAX: 0
+[soc1367_docente] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | tras recargar: contador 0, aria-pressed=false
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | tras recargar: contador 0, aria-pressed=false

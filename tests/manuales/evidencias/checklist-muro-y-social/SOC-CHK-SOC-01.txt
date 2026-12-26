@@ -1,0 +1,12 @@
+[soc1367_a] GET http://localhost:8084/my/ -> HTTP 200 | titulo: Área personal | chuspaqa | navegación principal: Página Principal | Área personal | Mis cursos | ChuspaSocial | Libros | Más
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa
+ publicación
+Tamaño máximo de archivo: 64 MB, número máximo de archivos: 4
+Cargando...
+Tipos de archivo aceptados:
+Archivo .webp
+Imagen (JPEG) .jpg
+Imagen (PNG) .png
+Etiquetas
+Aún no hay publicaciones
+Consola: sin errores
