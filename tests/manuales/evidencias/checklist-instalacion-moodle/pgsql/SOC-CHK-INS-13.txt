@@ -1,0 +1,14 @@
+invitado en sistema: Comprobar los permisos en Sistema
+Seleccionar un usuario
+Estudiante A (estudiante_a@example.com)
+Estudiante B (estudiante_b@example.com)
+Docente INS (docente_ins@example.com)
+Administrador Usuario (ad
+[invitado] GET http://localhost:8095/local/chuspasocial/index.php -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Lo sentimos, pero no tiene los permisos para hacer esto (Ver ChuspaSocial). Más información sobre este error
+
+$ php inv.php   (has_capability con la cuenta invitada)
+Cuenta invitada estándar: id=1 username=guest
+has_capability('local/chuspasocial:view', contexto sistema, invitado) = no
+has_capability('local/chuspasocial:post', contexto sistema, invitado) = no
+has_capability('local/chuspasocial:createlisting', contexto sistema, invitado) = no
+has_capability('local/chuspasocial:moderate', contexto sistema, invitado) = no

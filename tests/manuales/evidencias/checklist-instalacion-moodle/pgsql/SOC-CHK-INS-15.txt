@@ -1,0 +1,92 @@
+Origen 3bc76d0 -> moodle_ins_old_b_pg
+-->local_chuspasocial
+++ update_capabilities: Éxito (1,08 segundos) ++
+++ Éxito (1,74 segundos) ++
+-->upgrade_noncore()
+++ Éxito (2,63 segundos) ++
+== Configurando los nuevos valores por defecto ==
+Nueva configuración: local_chuspasocial/currency
+Nueva configuración: local_chuspasocial/enablemarketplace
+Nueva configuración: local_chuspasocial/postsperpage
+Nueva configuración: local_chuspasocial/maxpostlength
+Nueva configuración: local_chuspasocial/maxpostimages
+Actualización a través de línea de comandos desde 4.5.17+ (Build: 20261215) (2024100717.01) a 4.5.17+ (Build: 20261215) (2024100717.01) finalizada con éxito.
+[código de salida: 0]
+  name   |   value    
+---------+------------
+ version | 2026111100
+(1 fila)
+
+            table_name            
+----------------------------------
+ mdl_local_chuspasocial_comment
+ mdl_local_chuspasocial_follow
+ mdl_local_chuspasocial_listing
+ mdl_local_chuspasocial_lstcourse
+ mdl_local_chuspasocial_post
+ mdl_local_chuspasocial_reaction
+ mdl_local_chuspasocial_report
+(7 filas)
+
+curso INS-A id=2
+curso INS-B id=3
+usuario docente_ins id=3 rol=editingteacher cursos=INS-A
+usuario estudiante_a id=4 rol=student cursos=INS-A
+usuario estudiante_b id=5 rol=student cursos=INS-B
+           table_name           | column_name 
+--------------------------------+-------------
+ mdl_local_chuspasocial_listing | category
+(1 fila)
+
+
+== Código sustituido por e555b43245f97364ed932dea7bdca06c8cabaec7, sin desinstalar
+-->local_chuspasocial
+++ 2026111200: Éxito (0,28 segundos) ++
+++ Éxito (0,62 segundos) ++
+-->upgrade_noncore()
+++ Éxito (2,99 segundos) ++
+== Configurando los nuevos valores por defecto ==
+Actualización a través de línea de comandos desde 4.5.17+ (Build: 20261215) (2024100717.01) a 4.5.17+ (Build: 20261215) (2024100717.01) finalizada con éxito.
+[código de salida: 0]
+[código de salida: 0]
+  name   |   value    
+---------+------------
+ version | 2026111200
+(1 fila)
+
+            table_name            
+----------------------------------
+ mdl_local_chuspasocial_comment
+ mdl_local_chuspasocial_follow
+ mdl_local_chuspasocial_listing
+ mdl_local_chuspasocial_lstcourse
+ mdl_local_chuspasocial_post
+ mdl_local_chuspasocial_reaction
+ mdl_local_chuspasocial_report
+(7 filas)
+
+           table_name           | column_name |     data_type     | len | is_nullable | column_default 
+--------------------------------+-------------+-------------------+-----+-------------+----------------
+ mdl_local_chuspasocial_comment | hidden      | smallint          |     | NO          | 0
+ mdl_local_chuspasocial_listing | hidden      | smallint          |     | NO          | 0
+ mdl_local_chuspasocial_listing | category    | character varying | 100 | YES         | 
+(3 filas)
+
+ id |    title     | category | hidden 
+----+--------------+----------+--------
+  1 | INS-LIBRO-16 | QA       |      0
+(1 fila)
+
+ id |    content     | hidden 
+----+----------------+--------
+  1 | INS-COMMENT-16 |      0
+(1 fila)
+
+local_chuspasocial_reaction: 5 campos, indices [('único', 'id'), ('único', 'postid,userid')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_comment: 8 campos, indices [('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_post: 9 campos, indices [('no único', 'courseid,timecreated'), ('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'userid')]; foraneas en XMLDB: [('userid', 'user')] -> COINCIDE
+local_chuspasocial_lstcourse: 3 campos, indices [('no único', 'courseid'), ('único', 'id'), ('único', 'listingid,courseid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_report: 9 campos, indices [('no único', 'itemtype,itemid'), ('no único', 'status'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_listing: 13 campos, indices [('no único', 'status,timecreated'), ('no único', 'userid'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_follow: 5 campos, indices [('no único', 'itemtype,itemid'), ('único', 'id'), ('único', 'userid,itemtype,itemid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+RESULTADO: todas las tablas coinciden con install.xml

@@ -1,0 +1,7 @@
+[admin] GET http://localhost:8091/admin/index.php?cache=1 -> HTTP 200 | titulo: Esta página debería redireccionar automáticamente. Si no ocurre nada, por favor utilice el enlace de continuar que aparece más abajo. | chuspaqa
+Esta página debería redireccionar automáticamente. Si no ocurre nada, por favor utilice el enlace de continuar que aparece más abajo.
+×
+Descartar esta notificación
+(Continuar)
+Error de salida, deshabilite la redirección automática.
+[admin] GET http://localhost:8091/admin/plugins.php -> HTTP 200 | titulo: Vista general de extensiones | Extensiones | Administración | chuspaqa | aparece chuspasocial: true

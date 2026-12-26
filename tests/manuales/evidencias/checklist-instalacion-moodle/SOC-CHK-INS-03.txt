@@ -1,0 +1,30 @@
+Se ejecutó en Windows, desde C:\moodle-lab\t_web (árbol de Moodle sin plugin). Commit: e555b43245f97364ed932dea7bdca06c8cabaec7
+PS> Test-Path local\chuspasocial
+False
+PS> New-Item -ItemType Junction -Path local\chuspasocial -Target (Resolve-Path ..\ChuspaSocial\src).Path
+
+
+FullName : C:\moodle-lab\t_web\local\chuspasocial
+
+
+
+
+PS> Get-Item local\chuspasocial | Format-List LinkType,Target
+LinkType : Junction
+Target   : {C:\moodle-lab\ChuspaSocial\src}
+PS> Test-Path local\chuspasocial\version.php
+True
+PS> Get-FileHash
+Hash                                                             Path                                              
+----                                                             ----                                              
+FD71113839C71493CE43E30834D1E9F8A9772C361A65F0033BC19A0D27F5B992 C:\moodle-lab\t_web\local\chuspasocial\version.php
+FD71113839C71493CE43E30834D1E9F8A9772C361A65F0033BC19A0D27F5B992 C:\moodle-lab\ChuspaSocial\src\version.php
+
+Observación: página del plugin servida a través de la junction (Apache + PHP 8.3)
+GET http://localhost:8091/local/chuspasocial/index.php
+Warning:  require_once(C:\moodle-lab\config.php): Failed to open stream: No such file or directory in C:\moodle-lab\ChuspaSocial\src\index.php on line 25
+Fatal error:  Uncaught Error: Failed opening required 'C:\moodle-lab\config.php' (include_path='.;C:\php\pear') in C:\moodle-lab\ChuspaSocial\src\index.php:25
+Stack trace:
+#0 {main}
+  thrown in C:\moodle-lab\ChuspaSocial\src\index.php on line 25
+HTTP 200

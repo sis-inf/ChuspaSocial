@@ -1,0 +1,7 @@
+Commit: e555b43245f97364ed932dea7bdca06c8cabaec7
+$ uname -s
+MINGW64_NT-10.0-26300
+$ wsl.exe --status
+El Subsistema de Windows para Linux no está instalado. Para instalar, ejecute "wsl.exe --install".
+Para obtener más información, visite https://aka.ms/wslinstall
+[código de salida: 50]

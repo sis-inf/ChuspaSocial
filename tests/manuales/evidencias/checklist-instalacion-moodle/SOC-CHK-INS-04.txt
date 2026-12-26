@@ -1,0 +1,13 @@
+Commit: e555b43245f97364ed932dea7bdca06c8cabaec7. Windows, desde C:\moodle-lab\t_cli
+PS> Test-Path local\chuspasocial
+False
+PS> Copy-Item ..\ChuspaSocial\src local\chuspasocial -Recurse
+PS> Test-Path version.php, db\install.xml, db\access.php (bajo local\chuspasocial)
+True
+True
+True
+PS> Test-Path local\chuspasocial\src
+False
+$ git -c core.safecrlf=false diff --no-index --stat ../ChuspaSocial/src local/chuspasocial
+[código de salida: 0] (0 = sin diferencias)
+Archivos: origen 134, copia 134

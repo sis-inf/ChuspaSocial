@@ -1,0 +1,7 @@
+[admin] GET http://localhost:8092/admin/upgradesettings.php -> HTTP 200 | titulo: Nuevos ajustes | Administración | chuspaqa
+Los ajustes que se muestran a continuación se añadieron durante su última actualización de Moodle. Realice los cambios necesarios en los valores predeterminados y luego haga clic en el botón 'Guardar cambios' en la parte inferior de esta página.
+Nuevos ajustes - Configuración de correo saliente
+Dirección 'no-reply'
+noreplyaddress
+A veces los correos electrónicos se envían en nombre de un usuario (p. ej., publicaciones en un foro). La dirección de correo electrónico especificada aquí se usará com
+[admin] GET http://localhost:8092/admin/plugins.php -> HTTP 200 | titulo: Vista general de extensiones | Extensiones | Administración | chuspaqa | aparece chuspasocial: false

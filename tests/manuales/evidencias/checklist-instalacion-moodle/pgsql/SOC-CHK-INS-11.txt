@@ -1,0 +1,32 @@
+== moodle_ins_web_pg
+                name                 | captype | contextlevel 
+-------------------------------------+---------+--------------
+ local/chuspasocial:comment          | write   |           10
+ local/chuspasocial:createlisting    | write   |           10
+ local/chuspasocial:follow           | write   |           10
+ local/chuspasocial:moderate         | write   |           10
+ local/chuspasocial:post             | write   |           10
+ local/chuspasocial:postannouncement | write   |           50
+ local/chuspasocial:react            | write   |           10
+ local/chuspasocial:report           | write   |           10
+ local/chuspasocial:view             | read    |           10
+ local/chuspasocial:viewmarketplace  | read    |           10
+(10 filas)
+
+Total: 10
+== moodle_ins_cli_pg
+                name                 | captype | contextlevel 
+-------------------------------------+---------+--------------
+ local/chuspasocial:comment          | write   |           10
+ local/chuspasocial:createlisting    | write   |           10
+ local/chuspasocial:follow           | write   |           10
+ local/chuspasocial:moderate         | write   |           10
+ local/chuspasocial:post             | write   |           10
+ local/chuspasocial:postannouncement | write   |           50
+ local/chuspasocial:react            | write   |           10
+ local/chuspasocial:report           | write   |           10
+ local/chuspasocial:view             | read    |           10
+ local/chuspasocial:viewmarketplace  | read    |           10
+(10 filas)
+
+Total: 10

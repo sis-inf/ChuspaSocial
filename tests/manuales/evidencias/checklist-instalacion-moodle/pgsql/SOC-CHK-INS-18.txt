@@ -1,0 +1,40 @@
+Commit: e555b43245f97364ed932dea7bdca06c8cabaec7 | motor: pgsql | base: moodle_ins_web_pg
+$ find local/chuspasocial -maxdepth 2
+local/chuspasocial
+local/chuspasocial/src
+local/chuspasocial/src/.gitkeep
+local/chuspasocial/src/README.md
+local/chuspasocial/src/amd
+local/chuspasocial/src/classes
+local/chuspasocial/src/cli
+local/chuspasocial/src/course.php
+local/chuspasocial/src/db
+local/chuspasocial/src/index.php
+local/chuspasocial/src/lang
+local/chuspasocial/src/lib.php
+local/chuspasocial/src/listing.php
+local/chuspasocial/src/listing_edit.php
+local/chuspasocial/src/marketplace.php
+local/chuspasocial/src/moderation.php
+local/chuspasocial/src/pix
+local/chuspasocial/src/post_edit.php
+local/chuspasocial/src/profile.php
+local/chuspasocial/src/settings.php
+local/chuspasocial/src/styles.css
+local/chuspasocial/src/tag.php
+local/chuspasocial/src/templates
+local/chuspasocial/src/tests
+local/chuspasocial/src/version.php
+$ test -f local/chuspasocial/version.php
+[código de salida: 1]
+Registro de versión:
+ name | value 
+------+-------
+(0 filas)
+
+Tablas:
+ table_name 
+------------
+(0 filas)
+
+Tablas del plugin: 0

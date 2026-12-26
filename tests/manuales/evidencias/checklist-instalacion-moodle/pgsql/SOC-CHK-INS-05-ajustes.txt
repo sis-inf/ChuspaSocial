@@ -1,0 +1,27 @@
+== Página «Nuevos ajustes» que sigue a la instalación
+[admin] GET http://localhost:8095/admin/upgradesettings.php -> HTTP 200 | titulo: Nuevos ajustes | Administración | chuspaqa
+Los ajustes que se muestran a continuación se añadieron durante su última actualización de Moodle. Realice los cambios necesarios en los valores predeterminados y luego haga clic en el botón 'Guardar cambios' en la parte inferior de esta página.
+Nuevos ajustes - ChuspaSocial
+Moneda
+local_chuspasocial | currency
+ Valor por defecto: BOB
+Moneda utilizada para mostrar los precios.
+Habilitar el mercado
+local_chuspasocial | enablemarketplace
+ Valor por defecto: Sí
+Permitir el uso del mercado de ChuspaSocial.
+Publicaciones por página
+local_chuspasocial | postsperpage
+ Valor por defecto: 20
+Cantidad de publicaciones que se muestran en cada página.
+Longitud máxima de las publicaciones
+local_chuspasocial | maxpostlength
+ Valor por defecto: 2000
+Número máximo de caracteres permitidos en una publicación.
+Número máximo de imágenes por publicación
+local_chuspasocial | maxpostimages
+ Valor por defecto:
+[admin] GET http://localhost:8095/admin/index.php?cache=1 -> HTTP 200 | titulo: Notificaciones | Administración | chuspaqa | después de «Guardar cambios»
+Notificaciones
+Actualización importante sobre las actividades Chat y Encuestas Predefinidas
+En Moodle 5.0, las actividades de Chat y Encuestas predefinidas se eliminan del núcleo de Moodle. Están disp

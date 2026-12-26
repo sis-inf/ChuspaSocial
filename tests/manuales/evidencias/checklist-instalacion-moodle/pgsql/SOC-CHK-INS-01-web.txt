@@ -1,0 +1,41 @@
+[admin] GET http://localhost:8095/admin/index.php?cache=0 -> HTTP 200 | titulo: Información de la versión | chuspaqa
+Moodle 4.5.17+ (Build: 20261215)
+Si desea información sobre esta versión de Moodle, por favor vea Release Notes
+versión 4.1.2 es obligatoria y está ejecutando 4.5.17+ (Build: 20261215)
+versión 13 es obligatoria y está ejecutando 16.6
+versión 8.1.0 es obligatoria y está ejecutando 8.3.33
+[admin] GET http://localhost:8095/admin/environment.php?version=4.5 -> HTTP 200 | titulo: Entorno | Servidor | Administración | chuspaqa
+Nombre | Información | Informe | Extensión | Estado
+moodle |  | versión 4.1.2 es obligatoria y está ejecutando 4.5.17+ (Build: 20261215) |  | OK
+unicode |  | debe estar instalado/activado |  | OK
+database | postgres (16.6) | versión 13 es obligatoria y está ejecutando 16.6 |  | OK
+php |  | versión 8.1.0 es obligatoria y está ejecutando 8.3.33 |  | OK
+pcreunicode |  | debería estar instalado y activado para conseguir los mejores resultados |  | OK
+php_extension | iconv | debe estar instalado/activado |  | OK
+php_extension | mbstring | debe estar instalado/activado |  | OK
+php_extension | curl | debe estar instalado/activado |  | OK
+php_extension | openssl | debe estar instalado/activado |  | OK
+php_extension | tokenizer | debería estar instalado y activado para conseguir los mejores resultados |  | OK
+php_extension | soap | debería estar instalado y activado para conseguir los mejores resultados |  | OK
+php_extension | ctype | debe estar instalado/activado |  | OK
+php_extension | zip | debe estar instalado/activado |  | OK
+php_extension | zlib | debe estar instalado/activado |  | OK
+php_extension | gd | debe estar instalado/activado |  | OK
+php_extension | simplexml | debe estar instalado/activado |  | OK
+php_extension | spl | debe estar instalado/activado |  | OK
+php_extension | pcre | debe estar instalado/activado |  | OK
+php_extension | dom | debe estar instalado/activado |  | OK
+php_extension | xml | debe estar instalado/activado |  | OK
+php_extension | xmlreader | debe estar instalado/activado |  | OK
+php_extension | intl | debe estar instalado/activado |  | OK
+php_extension | json | debe estar instalado/activado |  | OK
+php_extension | hash | debe estar instalado/activado |  | OK
+php_extension | fileinfo | debe estar instalado/activado |  | OK
+php_extension | sodium | debe estar instalado/activado |  | OK
+php_extension | exif | debería estar instalado y activado para conseguir los mejores resultados |  | OK
+php_extension | filter | debe estar instalado/activado |  | OK
+php_setting | memory_limit | detectado ajuste recomendado |  | OK
+php_setting | file_uploads | detectado ajuste recomendado |  | OK
+php_setting | opcache.enable | detectado ajuste recomendado |  | OK
+Información | Informe | Extensión | Estado
+site not https | Si esta comprobación falla, ello indica un problema potencial Se ha detectado que su sitio no se comunica a través de HTTPS. Se recomienda migrar su sitio a HTTPS para incrementar la seguridad y mejorar la integración con otros sistemas. |  | Revisar

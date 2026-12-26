@@ -1,0 +1,48 @@
+== moodle_ins_web_pg
+            table_name            
+----------------------------------
+ mdl_local_chuspasocial_comment
+ mdl_local_chuspasocial_follow
+ mdl_local_chuspasocial_listing
+ mdl_local_chuspasocial_lstcourse
+ mdl_local_chuspasocial_post
+ mdl_local_chuspasocial_reaction
+ mdl_local_chuspasocial_report
+(7 filas)
+
+Tablas del plugin: 7
+   tabla   | filas 
+-----------+-------
+ comment   |     0
+ follow    |     0
+ listing   |     0
+ lstcourse |     0
+ post      |     0
+ reaction  |     0
+ report    |     0
+(7 filas)
+
+== moodle_ins_cli_pg
+            table_name            
+----------------------------------
+ mdl_local_chuspasocial_comment
+ mdl_local_chuspasocial_follow
+ mdl_local_chuspasocial_listing
+ mdl_local_chuspasocial_lstcourse
+ mdl_local_chuspasocial_post
+ mdl_local_chuspasocial_reaction
+ mdl_local_chuspasocial_report
+(7 filas)
+
+Tablas del plugin: 7
+   tabla   | filas 
+-----------+-------
+ comment   |     0
+ follow    |     0
+ listing   |     0
+ lstcourse |     0
+ post      |     0
+ reaction  |     0
+ report    |     0
+(7 filas)
+
