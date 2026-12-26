@@ -1,0 +1,4 @@
+[estudiante_evt1] GET http://localhost:8083/my/ -> HTTP 200 | titulo: Área personal | chuspaqa | navegacion principal: Página Principal | Área personal | Mis cursos | ChuspaSocial | Libros | Más
+[estudiante_evt1] GET http://localhost:8083/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa
+[estudiante_evt1] GET http://localhost:8083/local/chuspasocial/marketplace.php -> HTTP 200 | titulo: Marketplace | chuspaqa
+[estudiante_evt1] GET http://localhost:8083/course/view.php?id=2 -> HTTP 200 | titulo: Curso: CURSO_EVT_A | chuspaqa | enlace Muro -> http://localhost:8083/local/chuspasocial/course.php?id=2

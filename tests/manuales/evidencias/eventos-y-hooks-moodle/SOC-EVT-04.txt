@@ -1,0 +1,7 @@
+[estudiante_evt1] GET http://localhost:8083/local/chuspasocial/listing.php?id=1 -> HTTP 200 | titulo: Física Básica I | chuspaqa
+[admin] GET http://localhost:8083/report/log/index.php?chooselog=1&showusers=0&showcourses=0&id=1&user=&date=0&modid=&modaction=&origin=&edulevel=-1&logreader=logstore_standard -> HTTP 200 | titulo: Registros | chuspaqa | filas de ChuspaSocial: 3
+Hora | Usuario | Afectado | Contexto | Componente | Evento | Descripción
+25 diciembre 2026, 1:35:44 PM | Estudiante1 EVT | - | Sistema | ChuspaSocial | Listado creado | The user with id '4' created the listing with id '1'.
+25 diciembre 2026, 1:35:35 PM | Estudiante1 EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Publicación creada | The user with id '4' created the post with id '2'.
+25 diciembre 2026, 1:35:27 PM | Estudiante1 EVT | - | Sistema | ChuspaSocial | Publicación creada | The user with id '4' created the post with id '1'.
+Enlace del nombre del evento -> http://localhost:8083/local/chuspasocial/listing.php?id=1 | Física Básica I | chuspaqa | ventana emergente: true

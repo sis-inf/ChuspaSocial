@@ -1,0 +1,6 @@
+[docente_evt] GET http://localhost:8083/course/view.php?id=2 -> HTTP 200 | titulo: Curso: CURSO_EVT_A | chuspaqa | creada «Tarea de prueba EVT» (assign, visible)
+[docente_evt] GET http://localhost:8083/local/chuspasocial/course.php?id=2 -> HTTP 200 | titulo: CURSO_EVT_A | chuspaqa
+Publicaciones del muro:
+#3 Docente EVT: Tarea de prueba EVT
+#2 Estudiante1 EVT: Prueba de evento en el muro del curso
+[docente_evt] GET http://localhost:8083/mod/assign/view.php?id=3 -> HTTP 200 | titulo: CURSO_EVT_A: Tarea de prueba EVT | chuspaqa | al pulsar el enlace

@@ -1,0 +1,18 @@
+[estudiante_evt1] GET http://localhost:8083/local/chuspasocial/course.php?id=2 -> HTTP 200 | titulo: CURSO_EVT_A | chuspaqa
+Controles visibles: Editar | Ver | Insertar | Formato | Herramientas | Tabla | Ayuda | Deshacer | Rehacer | Negrita | Cursiva | Imagen | Multimedios | Enlace | Desenlanzar | Pantalla completa | Alinear a la izquierda | Alinear al centro | Alinear a la derecha | Mostrar u ocultar elementos adicionales de la barra de herramientas | Izquierda a derecha | Derecha a izquierda | Disminuir sangría | Incrementar sangría | Lista de viñetas | Lista numerada | Editor de ecuación | 0 palabras | Build with | Archivos | Publicar | Cancelar | 0 | Reportar contenido | Editar publicación
+[estudiante_evt1] GET http://localhost:8083/local/chuspasocial/post_edit.php?id=2 -> HTTP 200 | titulo: Editar publicación | chuspaqa
+Controles visibles: Editar | Ver | Insertar | Formato | Herramientas | Tabla | Ayuda | Deshacer | Rehacer | Negrita | Cursiva | Imagen | Multimedios | Enlace | Desenlanzar | Pantalla completa | Alinear a la izquierda | Alinear al centro | Alinear a la derecha | Mostrar u ocultar elementos adicionales de la barra de herramientas | Izquierda a derecha | Derecha a izquierda | Disminuir sangría | Incrementar sangría | Lista de viñetas | Lista numerada | Editor de ecuación | 8 palabras | Build with | Archivos | Publicar | Cancelar
+[admin] GET http://localhost:8083/report/log/index.php?chooselog=1&showusers=0&showcourses=0&id=1&user=&date=0&modid=&modaction=&origin=&edulevel=-1&logreader=logstore_standard -> HTTP 200 | titulo: Registros | chuspaqa | filas de ChuspaSocial: 5
+Hora | Usuario | Afectado | Contexto | Componente | Evento | Descripción
+25 diciembre 2026, 1:36:03 PM | Docente EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Reacción añadida | The user with id '3' added the reaction with id '1'.
+25 diciembre 2026, 1:36:03 PM | Docente EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Comentario creado | The user with id '3' created the comment with id '1' on the post with id '2'.
+25 diciembre 2026, 1:35:44 PM | Estudiante1 EVT | - | Sistema | ChuspaSocial | Listado creado | The user with id '4' created the listing with id '1'.
+25 diciembre 2026, 1:35:35 PM | Estudiante1 EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Publicación creada | The user with id '4' created the post with id '2'.
+25 diciembre 2026, 1:35:27 PM | Estudiante1 EVT | - | Sistema | ChuspaSocial | Publicación creada | The user with id '4' created the post with id '1'.
+Entradas «Publicación eliminada»: 0
+[admin] GET http://localhost:8083/report/log/index.php?chooselog=1&showusers=0&showcourses=0&id=2&user=&date=0&modid=&modaction=&origin=&edulevel=-1&logreader=logstore_standard -> HTTP 200 | titulo: CURSO_EVT_A: Registros | chuspaqa | filas de ChuspaSocial: 3
+Hora | Usuario | Afectado | Contexto | Componente | Evento | Descripción
+25 diciembre 2026, 1:36:03 PM | Docente EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Reacción añadida | The user with id '3' added the reaction with id '1'.
+25 diciembre 2026, 1:36:03 PM | Docente EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Comentario creado | The user with id '3' created the comment with id '1' on the post with id '2'.
+25 diciembre 2026, 1:35:35 PM | Estudiante1 EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Publicación creada | The user with id '4' created the post with id '2'.
+Entradas «Publicación eliminada»: 0

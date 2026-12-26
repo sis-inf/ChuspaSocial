@@ -1,0 +1,8 @@
+[docente_evt] Menú de la celda > Ocultar
+[docente_evt] GET http://localhost:8083/grade/report/grader/index.php -> HTTP 200 | titulo: Editando el informe de calificaciones | CURSO_EVT_A | chuspaqa | calificación guardada: 18,00
+[estudiante_evt1] GET http://localhost:8083/message/output/popup/notifications.php -> HTTP 200 | titulo: Notificaciones | chuspaqa
+Notificaciones: 4
+Se ha publicado una nueva calificación en CURSO_EVT_A hace 1 segundos
+Se ha publicado una nueva calificación en CURSO_EVT_A hace 16 segundos
+Se ha publicado una nueva calificación en CURSO_EVT_A hace 16 segundos
+Bienvenido/a a CURSO_EVT_A hace 24 minutos 55 segundos

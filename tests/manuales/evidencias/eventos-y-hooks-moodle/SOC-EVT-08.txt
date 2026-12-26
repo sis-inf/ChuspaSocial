@@ -1,0 +1,14 @@
+Antes: «Reacción añadida» de docente_evt = 1
+local_chuspasocial_toggle_reaction {postid: 2} ->
+{
+ "r": {
+  "reacted": false
+ },
+ "ms": 162
+}
+[admin] GET http://localhost:8083/report/log/index.php?chooselog=1&showusers=0&showcourses=0&id=2&user=&date=0&modid=&modaction=&origin=&edulevel=-1&logreader=logstore_standard -> HTTP 200 | titulo: CURSO_EVT_A: Registros | chuspaqa | filas de ChuspaSocial: 3
+Hora | Usuario | Afectado | Contexto | Componente | Evento | Descripción
+25 diciembre 2026, 1:36:03 PM | Docente EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Reacción añadida | The user with id '3' added the reaction with id '1'.
+25 diciembre 2026, 1:36:03 PM | Docente EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Comentario creado | The user with id '3' created the comment with id '1' on the post with id '2'.
+25 diciembre 2026, 1:35:35 PM | Estudiante1 EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Publicación creada | The user with id '4' created the post with id '2'.
+Después: «Reacción añadida» de docente_evt = 1

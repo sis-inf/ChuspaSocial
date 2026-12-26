@@ -1,0 +1,5 @@
+[invitado] GET http://localhost:8083/my/ -> HTTP 200 | titulo: Área personal (Invitado) | chuspaqa | navegacion principal: Página Principal | Calendario | Más
+[admin] «Habilitar el mercado» = false
+[estudiante_evt1] GET http://localhost:8083/my/ -> HTTP 200 | titulo: Área personal | chuspaqa | navegacion principal: Página Principal | Área personal | Mis cursos | ChuspaSocial | Más
+[admin] «Habilitar el mercado» = true
+[estudiante_evt1] GET http://localhost:8083/my/ -> HTTP 200 | titulo: Área personal | chuspaqa | navegacion principal: Página Principal | Área personal | Mis cursos | ChuspaSocial | Libros | Más
