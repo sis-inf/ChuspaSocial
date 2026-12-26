@@ -44,6 +44,9 @@ $PAGE->set_title(get_string('pluginname', 'local_chuspasocial'));
 $PAGE->set_heading(get_string('pluginname', 'local_chuspasocial'));
 $PAGE->requires->js_call_amd('local_chuspasocial/report', 'init');
 $PAGE->requires->js_call_amd('local_chuspasocial/wall', 'init');
+$PAGE->requires->js_call_amd('local_chuspasocial/comments', 'init');
+$PAGE->requires->js_call_amd('local_chuspasocial/reactions', 'init');
+$PAGE->requires->string_for_js('errorsavingrequest', 'error');
 
 // Display the form only to users allowed to publish.
 $canpost = has_capability('local/chuspasocial:post', $context);
@@ -106,6 +109,7 @@ foreach ($records as $record) {
         'hasreacted' => (bool) ($mine[$record->id] ?? false),
     ]);
     $data = (array) $exporter->export($OUTPUT);
+    $data['postid'] = (int) $record->id;
 
     // The exporter gives the raw content: format it for the template.
     $data['content'] = format_text($data['content'], $data['contentformat'], ['context' => $postcontext]);
