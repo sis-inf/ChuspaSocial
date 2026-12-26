@@ -1,0 +1,5 @@
+Caché del navegador desactivada; una carga de calentamiento y 3 mediciones por URL (perf_est1).
+/local/chuspasocial/index.php?page=0: documento 450, 375, 502 ms (mediana 450); Load 760, 752, 906 ms (mediana 760)
+/local/chuspasocial/index.php?page=2: documento 308, 318, 373 ms (mediana 318); Load 607, 608, 671 ms (mediana 608)
+/local/chuspasocial/marketplace.php?tab=courses&page=0: documento 266, 244, 238 ms (mediana 244); Load 690, 654, 668 ms (mediana 668)
+/local/chuspasocial/marketplace.php?tab=courses&page=2: documento 205, 235, 203 ms (mediana 205); Load 567, 594, 560 ms (mediana 567)

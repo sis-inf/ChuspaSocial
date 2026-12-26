@@ -1,0 +1,7 @@
+[perf_est1] GET http://localhost:8082/local/chuspasocial/index.php?page=0 -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | 20 elementos; documento 302 ms
+Orden: 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27
+[perf_est1] GET http://localhost:8082/local/chuspasocial/index.php?page=1 -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | 20 elementos; documento 329 ms
+Orden: 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 09, 08, 07
+[perf_est1] GET http://localhost:8082/local/chuspasocial/index.php?page=2 -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | 6 elementos; documento 342 ms
+Orden: 06, 05, 04, 03, 02, 01
+Total: 46; únicos: 46

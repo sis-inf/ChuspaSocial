@@ -1,0 +1,14 @@
+[admin] GET http://localhost:8082/local/chuspasocial/post_edit.php?id=46 -> HTTP 200 | titulo: Editar publicación | chuspaqa
+Archivos adjuntos: p1.png, p2.png, p3.png, p4.png
+[admin] GET http://localhost:8082/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | después de guardar
+Con el documento listo (503 ms) el texto ya es utilizable: «PERF-POST-46», imágenes descargadas en ese momento: 0
+[
+ "p1.png: natural 1500x1500, mostrada 1167x1167, tarjeta 1209, sobresale: false, loading=lazy",
+ "p2.png: natural 1500x1500, mostrada 1167x1167, tarjeta 1209, sobresale: false, loading=lazy",
+ "p3.png: natural 1500x1500, mostrada 1167x1167, tarjeta 1209, sobresale: false, loading=lazy",
+ "p4.png: natural 1500x1500, mostrada 1167x1167, tarjeta 1209, sobresale: false, loading=lazy"
+]
+GET http://localhost:8082/pluginfile.php/1/local_chuspasocial/postimage/46/p1.png -> HTTP 200
+GET http://localhost:8082/pluginfile.php/1/local_chuspasocial/postimage/46/p2.png -> HTTP 200
+GET http://localhost:8082/pluginfile.php/1/local_chuspasocial/postimage/46/p3.png -> HTTP 200
+GET http://localhost:8082/pluginfile.php/1/local_chuspasocial/postimage/46/p4.png -> HTTP 200
