@@ -32,6 +32,7 @@ const COMPONENT = 'local_chuspasocial';
 const sendReport = (itemid, reason) => Ajax.call([{
     methodname: 'local_chuspasocial_report_item',
     args: {
+        itemtype: 'post',
         itemid,
         reason,
     },
