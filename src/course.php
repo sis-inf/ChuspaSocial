@@ -57,6 +57,9 @@ $PAGE->set_url($pageurl);
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title(format_string($course->fullname));
 $PAGE->set_heading(format_string($course->fullname));
+$PAGE->requires->js_call_amd('local_chuspasocial/comments', 'init');
+$PAGE->requires->js_call_amd('local_chuspasocial/reactions', 'init');
+$PAGE->requires->string_for_js('errorsavingrequest', 'error');
 
 // Crear el formulario de publicaciones.
 $form = new post_form($pageurl, [
