@@ -1,0 +1,2 @@
+[docente_cfg] GET http://localhost:8081/admin/settings.php?section=local_chuspasocial -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Error de sección Más información sobre este error | navegacion principal: Página Principal | Área personal | Mis cursos | ChuspaSocial | Libros | Más
+Formulario de ajustes visible: false

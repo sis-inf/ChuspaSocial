@@ -1,0 +1,4 @@
+[admin] Usuario autenticado: local/chuspasocial:post = Prohibir -> guardado (http://localhost:8081/admin/roles/manage.php)
+[estudiante_cfg1] GET http://localhost:8081/local/chuspasocial/index.php -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Excepción - core\external\exporter::export(): Argument #1 ($output) must be of type renderer_base, core\output\bootstrap_renderer given, called in [dirroot]\local\chuspasocial\index.php on line 108 Más información sobre este error | formulario para publicar: false; muro visible: false; publicaciones: 0
+[estudiante_cfg1] GET http://localhost:8081/local/chuspasocial/course.php?id=2 -> HTTP 200 | titulo: CURSO_CFG_A | chuspaqa | formulario para publicar: false; muro visible: true
+[admin] Usuario autenticado: local/chuspasocial:post = Permitir -> guardado (http://localhost:8081/admin/roles/manage.php)

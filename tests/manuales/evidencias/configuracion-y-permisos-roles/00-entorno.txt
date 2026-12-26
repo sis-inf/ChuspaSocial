@@ -1,0 +1,29 @@
+$ git rev-parse HEAD
+e555b43245f97364ed932dea7bdca06c8cabaec7
+
+$ (Get-CimInstance Win32_OperatingSystem | Format-List Caption,Version)
+Caption : Microsoft Windows 11 Pro
+Version : 10.0.26300
+
+$ php -v
+PHP 8.3.33 (cli) (built: Jul 28 2026 18:10:28) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.3.33, Copyright (c) Zend Technologies
+    with Zend OPcache v8.3.33, Copyright (c), by Zend Technologies
+
+$ mariadb --version
+mariadb  Ver 15.1 Distrib 10.11.10-MariaDB, for Win64 (AMD64), source revision 3d0fb150289716ca75cd64d62823cf715ee47646
+
+$ httpd -v
+Server version: Apache/2.4.68 (Win64)
+Apache Lounge VS18 Server built:   Jun 17 2026 14:05:00
+
+$ grep release moodle/version.php
+$release  = '4.5.17+ (Build: 20261215)';    // Human-friendly version name
+
+$ grep version src/version.php
+$plugin->version = 2026111200;
+$plugin->release = '0.1.0';
+
+$ (Get-Item chrome.exe).VersionInfo.ProductVersion
+159.0.8154.113

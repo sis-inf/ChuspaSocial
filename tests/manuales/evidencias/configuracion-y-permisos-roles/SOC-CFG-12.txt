@@ -1,0 +1,9 @@
+[admin] Usuario autenticado: local/chuspasocial:view = Prohibir -> guardado (http://localhost:8081/admin/roles/manage.php)
+[estudiante_cfg1] GET http://localhost:8081/my/ -> HTTP 200 | titulo: Área personal | chuspaqa | navegacion principal: Página Principal | Área personal | Mis cursos | ChuspaSocial | Libros | Más
+[estudiante_cfg1] GET http://localhost:8081/local/chuspasocial/index.php -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Lo sentimos, pero no tiene los permisos para hacer esto (Ver ChuspaSocial). Más información sobre este error
+[estudiante_cfg1] GET http://localhost:8081/local/chuspasocial/profile.php -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Un parámetro necesario (id) faltaba Más información sobre este error
+[estudiante_cfg1] GET http://localhost:8081/local/chuspasocial/profile.php?id=4 -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Lo sentimos, pero no tiene los permisos para hacer esto (Ver ChuspaSocial). Más información sobre este error
+[estudiante_cfg1] GET http://localhost:8081/course/view.php?id=2 -> HTTP 200 | titulo: Curso: CURSO_CFG_A | chuspaqa | navegación del curso: Curso | Participantes | Calificaciones | Competencias | Más
+[admin] Usuario autenticado: local/chuspasocial:view = Permitir -> guardado (http://localhost:8081/admin/roles/manage.php)
+[estudiante_cfg1] GET http://localhost:8081/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | muro visible: true
+[estudiante_cfg1] GET http://localhost:8081/course/view.php?id=2 -> HTTP 200 | titulo: Curso: CURSO_CFG_A | chuspaqa | navegación del curso: Curso | Participantes | Calificaciones | Competencias | Muro | Más
