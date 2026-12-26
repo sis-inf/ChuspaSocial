@@ -136,9 +136,12 @@ if ($list === 'followers' || $list === 'following') {
 
 foreach ($posts as $post) {
     echo html_writer::start_div('local-chuspasocial-post');
-    echo html_writer::div(format_text($post->content, $post->format, ['context' => $context]));
+    echo html_writer::div(format_text(
+        $post->content,
+        $post->contentformat,
+        ['context' => $context]
+    ));
     echo html_writer::div(userdate($post->timecreated));
     echo html_writer::end_div();
 }
-
 echo $OUTPUT->footer();
