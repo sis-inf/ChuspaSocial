@@ -159,15 +159,16 @@ Pantallas donde aparecen estos controles: muro (`/local/chuspasocial/index.php`)
   2. Hacer un último clic en el botón si todavía existe.
 - **Resultado esperado:** la última petición `get_posts` devuelve `"posts":[]` con HTTP 200 y el botón de cargar más desaparece del DOM; no se muestran errores.
 
-### SOC-AJAX-13 — Módulo AMD sin compilar en `amd/build/`
-- **Tipo:** Inválido
-- **Escenario:** verificar que el módulo `follow` no tiene versión compilada antes de ejecutar `grunt amd`, y comprobar su efecto.
-- **Datos de entrada:** `src/amd/build/` del repositorio contiene `comments.min.js`, `reactions.min.js`, `report.min.js` y `wall.min.js`, pero no `follow.min.js`; usuario `student1`.
+### SOC-AJAX-13 — Build de `follow` versionado en `amd/build/`
+- **Tipo:** Válido
+- **Escenario:** verificar que `follow.min.js` existe en `amd/build/` y coincide con el resultado de compilar `amd/src/follow.js`. Este caso solo verifica el build; el flujo funcional de seguir y dejar de seguir se verifica en SOC-AJAX-08 (relacionado con #1653 y #1654).
+- **Datos de entrada:** `amd/src/follow.js` y `amd/build/follow.min.js` del commit probado.
 - **Pasos de ejecución:**
-  1. Antes de compilar, listar la carpeta con `ls moodle/local/chuspasocial/amd/build/` y guardar la salida como evidencia: `follow.min.js` no debe aparecer.
-  2. Ejecutar `php admin/cli/purge_caches.php`, abrir el perfil de `teacher1` con DevTools en Network (filtro `follow`) y hacer clic en el botón de seguir; revisar Network y Console.
-  3. Solo después, ejecutar `npx grunt amd`, volver a listar `amd/build/` (ahora debe aparecer `follow.min.js`), purgar cachés, repetir el clic y comparar.
-- **Resultado esperado:** antes de `grunt amd`, `follow.min.js` está ausente; el módulo no se carga (404 a `follow.min.js` o error de módulo en Console) y el clic no envía `toggle_follow`; esto se registra como bug. Después de `grunt amd`, el archivo existe y el botón funciona como en SOC-AJAX-08.
+  1. Antes de compilar, listar la carpeta con `ls moodle/local/chuspasocial/amd/build/` y guardar la salida como evidencia.
+  2. Copiar `follow.min.js` fuera de la carpeta del plugin para conservar la versión original.
+  3. En la carpeta de Moodle, ejecutar `npx grunt amd --root=local/chuspasocial`.
+  4. Comparar la copia original con el archivo generado usando `diff` y guardar la salida como evidencia.
+- **Resultado esperado:** `follow.min.js` está presente antes de compilar, `grunt amd` termina sin errores y `diff` no muestra diferencias entre ambos archivos. El resultado de este caso no depende de que el botón de seguir se muestre en el perfil.
 
 ### SOC-AJAX-14 — Reaccionar sin conexión
 - **Tipo:** Inválido
