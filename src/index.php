@@ -129,5 +129,18 @@ if ($postform) {
     $postform->display();
 }
 
-echo $OUTPUT->render_from_template('local_chuspasocial/wall', ['posts' => $posts]);
+// Only offer to load more when the next page has visible posts.
+$hasnext = false;
+foreach (post_service::get_general_feed($page + 1, $perpage) as $item) {
+    $record = ($item instanceof \core\persistent) ? $item->to_record() : (object) $item;
+    if (empty($record->hidden)) {
+        $hasnext = true;
+        break;
+    }
+}
+
+echo $OUTPUT->render_from_template('local_chuspasocial/wall', [
+    'posts' => $posts,
+    'nextpage' => $hasnext ? $page + 1 : null,
+]);
 echo $OUTPUT->footer();

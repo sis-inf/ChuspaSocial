@@ -57,6 +57,7 @@ $PAGE->set_url($pageurl);
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title(format_string($course->fullname));
 $PAGE->set_heading(format_string($course->fullname));
+$PAGE->requires->js_call_amd('local_chuspasocial/wall', 'init', [$courseid]);
 
 // Crear el formulario de publicaciones.
 $form = new post_form($pageurl, [
@@ -187,7 +188,7 @@ if (has_capability('local/chuspasocial:post', $context)) {
 // Mostrar las publicaciones.
 echo $OUTPUT->render_from_template(
     'local_chuspasocial/wall',
-    ['posts' => $posts]
+    ['posts' => $posts, 'nextpage' => $hasnext ? $page + 1 : null]
 );
 
 // Mostrar navegacion entre paginas.
