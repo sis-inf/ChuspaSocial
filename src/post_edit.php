@@ -94,7 +94,7 @@ file_prepare_draft_area(
     'postimage',
     $postid,
     [
-        'accepted_types' => ['jpg', 'png', 'webp'],
+        'accepted_types' => ['.jpg', '.png', '.webp'],
         'maxfiles' => (int) get_config('local_chuspasocial', 'maxpostimages') ?: 5,
         'subdirs' => false,
     ]
