@@ -8,8 +8,8 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See
+// the GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
@@ -34,30 +34,59 @@ use moodle_url;
  * @package    local_chuspasocial
  */
 class observer {
+
     /**
      * Send the private gradepublished notification to the graded student.
      *
-     * Only the graded student receives the notification, and only when the grade
-     * is visible to the student. This observer never creates posts.
+     * Only visible activity grades trigger a notification.
+     * Course total grade events are ignored to prevent duplicate notifications.
      *
      * @param \core\event\user_graded $event The event.
      * @return void
      */
     public static function user_graded(\core\event\user_graded $event): void {
         $studentid = (int) $event->relateduserid;
+
         if (empty($studentid)) {
             return;
         }
 
         $grade = $event->get_grade();
+
         if ($grade->finalgrade === null || $grade->is_hidden()) {
             return;
         }
 
+        // Fetch the grade item to distinguish activity grades from course totals.
+        $gradeitem = \grade_item::fetch(['id' => $grade->itemid]);
+
+        if (!$gradeitem || $gradeitem->itemtype !== 'mod') {
+            return;
+        }
+
+        // Do not notify students about hidden grade items.
+        if ($gradeitem->is_hidden()) {
+            return;
+        }
+
         $course = get_course($event->courseid);
-        $coursename = format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]);
-        $subject = get_string('messageprovider:gradepublished_subject', 'local_chuspasocial', $coursename);
-        $url = new moodle_url('/grade/report/user/index.php', ['id' => $course->id]);
+
+        $coursename = format_string(
+            $course->fullname,
+            true,
+            ['context' => \context_course::instance($course->id)]
+        );
+
+        $subject = get_string(
+            'messageprovider:gradepublished_subject',
+            'local_chuspasocial',
+            $coursename
+        );
+
+        $url = new moodle_url(
+            '/grade/report/user/index.php',
+            ['id' => $course->id]
+        );
 
         $message = new message();
         $message->component = 'local_chuspasocial';
@@ -94,16 +123,27 @@ class observer {
         }
 
         $cmid = (int) $event->objectid;
-        $cm = $DB->get_record('course_modules', ['id' => $cmid], 'id, course, visible');
+
+        $cm = $DB->get_record(
+            'course_modules',
+            ['id' => $cmid],
+            'id, course, visible'
+        );
+
         if (!$cm || empty($cm->visible)) {
             return;
         }
 
         $url = new moodle_url('/mod/assign/view.php', ['id' => $cmid]);
-        $link = \html_writer::link($url, s($event->other['name'] ?? ''));
+
+        $link = \html_writer::link(
+            $url,
+            s($event->other['name'] ?? '')
+        );
 
         // Only one post per assignment: the link to the assignment is unique.
         $like = $DB->sql_like('content', ':link');
+
         $exists = $DB->record_exists_select(
             'local_chuspasocial_post',
             "courseid = :courseid AND type = :type AND $like",
@@ -113,11 +153,13 @@ class observer {
                 'link' => '%' . $DB->sql_like_escape($url->out(false) . '"') . '%',
             ]
         );
+
         if ($exists) {
             return;
         }
 
         $now = time();
+
         $DB->insert_record('local_chuspasocial_post', (object) [
             'userid' => (int) $event->userid,
             'courseid' => (int) $cm->course,
