@@ -135,7 +135,9 @@ if ($list === 'followers' || $list === 'following') {
 }
 
 foreach ($posts as $post) {
-    echo html_writer::start_div('local-chuspasocial-post');
+    echo html_writer::start_div('local-chuspasocial-post', [
+        'style' => 'overflow-wrap: anywhere;',
+    ]);
     echo html_writer::div(format_text(
         $post->content,
         $post->contentformat,
