@@ -60,8 +60,8 @@ if ($canpost) {
         $format = $data->content['format'];
 
         // Create a publication in the general wall.
-        post_service::create_post(0, $content, $format);
-
+        post_service::create_post(0, $content, $format, $data->tags ?? []);
+        
         // Prevent duplicate submissions when refreshing the page.
         redirect(new moodle_url('/local/chuspasocial/index.php'));
     }

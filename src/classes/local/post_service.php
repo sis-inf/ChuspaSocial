@@ -197,9 +197,10 @@ class post_service {
      * @param int $courseid ID del curso, o 0 para el muro general.
      * @param string $content Contenido de la publicacion.
      * @param int $format Formato del contenido.
+     * @param array $tags Etiquetas de la publicacion.
      * @return post Publicacion creada.
      */
-    public static function create_post(int $courseid, string $content, int $format): post {
+    public static function create_post(int $courseid, string $content, int $format, array $tags = []): post {
         global $USER;
 
         // Determinar el contexto de la publicacion.
@@ -229,8 +230,17 @@ class post_service {
             'timemodified' => $now,
         ]);
 
-        // Guardar y devolver la publicacion.
+        // Guardar la publicacion.
         $post->create();
+
+        // Asociar las etiquetas a la publicacion creada.
+        core_tag_tag::set_item_tags(
+            'local_chuspasocial',
+            'local_chuspasocial_post',
+            $post->get('id'),
+            $context,
+            $tags
+        );
 
         // Registrar el evento de publicacion creada.
         $event = \local_chuspasocial\event\post_created::create([

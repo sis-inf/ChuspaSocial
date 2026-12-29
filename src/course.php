@@ -72,7 +72,7 @@ if ($data = $form->get_data()) {
     $content = $data->content['text'];
     $format = $data->content['format'];
 
-    post_service::create_post($courseid, $content, $format);
+    $post = post_service::create_post($courseid, $content, $format, $data->tags ?? []);
 
     // Evitar que se duplique la publicacion al actualizar la pagina.
     redirect($pageurl);
