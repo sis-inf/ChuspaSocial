@@ -197,9 +197,11 @@ class post_service {
      * @param int $courseid ID del curso, o 0 para el muro general.
      * @param string $content Contenido de la publicacion.
      * @param int $format Formato del contenido.
+     * @param int $draftitemid Draft area itemid with the images of the post (0 = no images).
      * @return post Publicacion creada.
      */
-    public static function create_post(int $courseid, string $content, int $format): post {
+    public static function create_post(int $courseid, string $content, int $format, int $draftitemid = 0): post {
+
         global $USER;
 
         // Determinar el contexto de la publicacion.
@@ -232,7 +234,11 @@ class post_service {
         // Guardar y devolver la publicacion.
         $post->create();
 
+        // Guardar las imagenes adjuntas en el area de archivos de la publicacion.
+        self::save_post_images($draftitemid, $context, (int) $post->get('id'));
+
         // Registrar el evento de publicacion creada.
+
         $event = \local_chuspasocial\event\post_created::create([
             'objectid' => $post->get('id'),
             'context' => $context,

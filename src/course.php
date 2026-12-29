@@ -75,7 +75,7 @@ if ($data = $form->get_data()) {
     $content = $data->content['text'];
     $format = $data->content['format'];
 
-    $post = post_service::create_post($courseid, $content, $format);
+    $post = post_service::create_post($courseid, $content, $format, (int) ($data->images ?? 0));
 
     // Guardar como anuncio oficial si se marco la casilla y el usuario tiene permiso.
     // Se actualiza solo el tipo para no alterar timemodified (la publicacion no debe verse como editada).
