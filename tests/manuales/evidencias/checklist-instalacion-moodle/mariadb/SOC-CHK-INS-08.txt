@@ -1,0 +1,132 @@
+== moodle_ins_web
++----------------------------------+-------------------+-----------+-------------+----------------+------------+------+------+
+| table_name                       | column_name       | data_type | is_nullable | column_default | len        | prec | esc  |
++----------------------------------+-------------------+-----------+-------------+----------------+------------+------+------+
+| mdl_local_chuspasocial_comment   | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_comment   | postid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_comment   | userid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_comment   | content           | longtext  | NO          | NULL           | 4294967295 | NULL | NULL |
+| mdl_local_chuspasocial_comment   | contentformat     | tinyint   | NO          | 0              |       NULL |    3 |    0 |
+| mdl_local_chuspasocial_comment   | timecreated       | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_comment   | timemodified      | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_comment   | hidden            | tinyint   | NO          | 0              |       NULL |    3 |    0 |
+| mdl_local_chuspasocial_follow    | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_follow    | userid            | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_follow    | itemtype          | varchar   | NO          | ''             |         10 | NULL | NULL |
+| mdl_local_chuspasocial_follow    | itemid            | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_follow    | timecreated       | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_listing   | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_listing   | userid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_listing   | title             | varchar   | NO          | ''             |        255 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | author            | varchar   | NO          | ''             |        255 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | description       | longtext  | YES         | NULL           | 4294967295 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | descriptionformat | smallint  | NO          | 1              |       NULL |    5 |    0 |
+| mdl_local_chuspasocial_listing   | price             | decimal   | NO          | 0.00           |       NULL |   10 |    2 |
+| mdl_local_chuspasocial_listing   | externalcontact   | varchar   | YES         | NULL           |        255 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | category          | varchar   | YES         | NULL           |        100 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | status            | varchar   | NO          | 'available'    |         20 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | timecreated       | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_listing   | timemodified      | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_listing   | hidden            | tinyint   | NO          | 0              |       NULL |    3 |    0 |
+| mdl_local_chuspasocial_lstcourse | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_lstcourse | listingid         | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_lstcourse | courseid          | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_post      | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_post      | userid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_post      | courseid          | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_post      | type              | varchar   | NO          | 'post'         |         20 | NULL | NULL |
+| mdl_local_chuspasocial_post      | content           | longtext  | NO          | NULL           | 4294967295 | NULL | NULL |
+| mdl_local_chuspasocial_post      | contentformat     | tinyint   | NO          | 0              |       NULL |    3 |    0 |
+| mdl_local_chuspasocial_post      | hidden            | tinyint   | NO          | 0              |       NULL |    3 |    0 |
+| mdl_local_chuspasocial_post      | timecreated       | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_post      | timemodified      | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_reaction  | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_reaction  | postid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_reaction  | userid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_reaction  | type              | varchar   | NO          | 'like'         |         20 | NULL | NULL |
+| mdl_local_chuspasocial_reaction  | timecreated       | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | itemtype          | varchar   | NO          | ''             |         20 | NULL | NULL |
+| mdl_local_chuspasocial_report    | itemid            | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | reporterid        | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | reason            | longtext  | NO          | NULL           | 4294967295 | NULL | NULL |
+| mdl_local_chuspasocial_report    | status            | varchar   | NO          | 'open'         |         20 | NULL | NULL |
+| mdl_local_chuspasocial_report    | resolvedby        | bigint    | YES         | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | timecreated       | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | timeresolved      | bigint    | YES         | NULL           |       NULL |   19 |    0 |
++----------------------------------+-------------------+-----------+-------------+----------------+------------+------+------+
+Comparación con src/db/install.xml (e555b43245f97364ed932dea7bdca06c8cabaec7):
+local_chuspasocial_reaction: 5 campos, indices [('único', 'id'), ('único', 'postid,userid')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_comment: 8 campos, indices [('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_post: 9 campos, indices [('no único', 'courseid,timecreated'), ('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'userid')]; foraneas en XMLDB: [('userid', 'user')] -> COINCIDE
+local_chuspasocial_lstcourse: 3 campos, indices [('no único', 'courseid'), ('único', 'id'), ('único', 'listingid,courseid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_report: 9 campos, indices [('no único', 'itemtype,itemid'), ('no único', 'status'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_listing: 13 campos, indices [('no único', 'status,timecreated'), ('no único', 'userid'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_follow: 5 campos, indices [('no único', 'itemtype,itemid'), ('único', 'id'), ('único', 'userid,itemtype,itemid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+RESULTADO: todas las tablas coinciden con install.xml
+== moodle_ins_cli
++----------------------------------+-------------------+-----------+-------------+----------------+------------+------+------+
+| table_name                       | column_name       | data_type | is_nullable | column_default | len        | prec | esc  |
++----------------------------------+-------------------+-----------+-------------+----------------+------------+------+------+
+| mdl_local_chuspasocial_comment   | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_comment   | postid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_comment   | userid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_comment   | content           | longtext  | NO          | NULL           | 4294967295 | NULL | NULL |
+| mdl_local_chuspasocial_comment   | contentformat     | tinyint   | NO          | 0              |       NULL |    3 |    0 |
+| mdl_local_chuspasocial_comment   | timecreated       | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_comment   | timemodified      | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_comment   | hidden            | tinyint   | NO          | 0              |       NULL |    3 |    0 |
+| mdl_local_chuspasocial_follow    | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_follow    | userid            | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_follow    | itemtype          | varchar   | NO          | ''             |         10 | NULL | NULL |
+| mdl_local_chuspasocial_follow    | itemid            | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_follow    | timecreated       | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_listing   | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_listing   | userid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_listing   | title             | varchar   | NO          | ''             |        255 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | author            | varchar   | NO          | ''             |        255 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | description       | longtext  | YES         | NULL           | 4294967295 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | descriptionformat | smallint  | NO          | 1              |       NULL |    5 |    0 |
+| mdl_local_chuspasocial_listing   | price             | decimal   | NO          | 0.00           |       NULL |   10 |    2 |
+| mdl_local_chuspasocial_listing   | externalcontact   | varchar   | YES         | NULL           |        255 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | category          | varchar   | YES         | NULL           |        100 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | status            | varchar   | NO          | 'available'    |         20 | NULL | NULL |
+| mdl_local_chuspasocial_listing   | timecreated       | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_listing   | timemodified      | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_listing   | hidden            | tinyint   | NO          | 0              |       NULL |    3 |    0 |
+| mdl_local_chuspasocial_lstcourse | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_lstcourse | listingid         | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_lstcourse | courseid          | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_post      | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_post      | userid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_post      | courseid          | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_post      | type              | varchar   | NO          | 'post'         |         20 | NULL | NULL |
+| mdl_local_chuspasocial_post      | content           | longtext  | NO          | NULL           | 4294967295 | NULL | NULL |
+| mdl_local_chuspasocial_post      | contentformat     | tinyint   | NO          | 0              |       NULL |    3 |    0 |
+| mdl_local_chuspasocial_post      | hidden            | tinyint   | NO          | 0              |       NULL |    3 |    0 |
+| mdl_local_chuspasocial_post      | timecreated       | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_post      | timemodified      | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_reaction  | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_reaction  | postid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_reaction  | userid            | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_reaction  | type              | varchar   | NO          | 'like'         |         20 | NULL | NULL |
+| mdl_local_chuspasocial_reaction  | timecreated       | bigint    | NO          | 0              |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | id                | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | itemtype          | varchar   | NO          | ''             |         20 | NULL | NULL |
+| mdl_local_chuspasocial_report    | itemid            | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | reporterid        | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | reason            | longtext  | NO          | NULL           | 4294967295 | NULL | NULL |
+| mdl_local_chuspasocial_report    | status            | varchar   | NO          | 'open'         |         20 | NULL | NULL |
+| mdl_local_chuspasocial_report    | resolvedby        | bigint    | YES         | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | timecreated       | bigint    | NO          | NULL           |       NULL |   19 |    0 |
+| mdl_local_chuspasocial_report    | timeresolved      | bigint    | YES         | NULL           |       NULL |   19 |    0 |
++----------------------------------+-------------------+-----------+-------------+----------------+------------+------+------+
+Comparación con src/db/install.xml (e555b43245f97364ed932dea7bdca06c8cabaec7):
+local_chuspasocial_reaction: 5 campos, indices [('único', 'id'), ('único', 'postid,userid')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_comment: 8 campos, indices [('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_post: 9 campos, indices [('no único', 'courseid,timecreated'), ('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'userid')]; foraneas en XMLDB: [('userid', 'user')] -> COINCIDE
+local_chuspasocial_lstcourse: 3 campos, indices [('no único', 'courseid'), ('único', 'id'), ('único', 'listingid,courseid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_report: 9 campos, indices [('no único', 'itemtype,itemid'), ('no único', 'status'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_listing: 13 campos, indices [('no único', 'status,timecreated'), ('no único', 'userid'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_follow: 5 campos, indices [('no único', 'itemtype,itemid'), ('único', 'id'), ('único', 'userid,itemtype,itemid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+RESULTADO: todas las tablas coinciden con install.xml

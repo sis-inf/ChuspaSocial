@@ -1,0 +1,16 @@
+[soc1367_a] Formulario antes de publicar: archivos = ninguno; etiquetas = × soc1367ciencia
+[soc1367_a] Publicar «SOC1367 Ciencia» en /local/chuspasocial/index.php -> http://localhost:8084/local/chuspasocial/index.php HTTP 200 | validación: sin errores
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | recarga
+[soc1367_a] Publicaciones visibles: 8
+#9 Estudiante Alfa (25 de diciembre de 2026, 13:39): SOC1367 Ciencia | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#8 Estudiante Alfa (25 de diciembre de 2026, 13:39): SOC1367 Literatura #soc1367literatura | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#6 Estudiante Alfa (25 de diciembre de 2026, 13:39): SOC1367 Curso A | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#5 Estudiante Alfa (25 de diciembre de 2026, 13:39): SOC1367 Cuatro imagenes | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#4 Estudiante Alfa (25 de diciembre de 2026, 13:38): SOC1367 Imagen individual | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#3 Estudiante Alfa (25 de diciembre de 2026, 13:38): AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… [2000 caracteres] | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#2 Estudiante Alfa (25 de diciembre de 2026, 13:38): A | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#1 Estudiante Alfa (25 de diciembre de 2026, 13:38): SOC1367 General Alfa | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+Enlaces de la etiqueta soc1367literatura en el muro: 0
+Sin enlace que pulsar: se abre la ruta directamente
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/tag.php?tag=soc1367literatura -> HTTP 200 | titulo: soc1367literatura | chuspaqa
+[soc1367_a] Publicaciones visibles: 0

@@ -1,0 +1,1 @@
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/profile.php?id=5 -> HTTP 200 | titulo: Estudiante Beta | chuspaqa | botones toggle-follow: 0

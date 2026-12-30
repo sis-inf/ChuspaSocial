@@ -34,6 +34,9 @@ $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/chuspasocial/tag.php', ['tag' => $tag]));
 $PAGE->set_title($tag);
 $PAGE->set_heading(s($tag));
+$PAGE->requires->js_call_amd('local_chuspasocial/comments', 'init');
+$PAGE->requires->js_call_amd('local_chuspasocial/reactions', 'init');
+$PAGE->requires->string_for_js('errorsavingrequest', 'error');
 
 
 $page = 0;

@@ -1,0 +1,72 @@
+== moodle_ins_web_pg
+            tablename             |           indexname            |                                                             indexdef                                                              
+----------------------------------+--------------------------------+-----------------------------------------------------------------------------------------------------------------------------------
+ mdl_local_chuspasocial_comment   | mdl_locachuscomm_id_pk         | CREATE UNIQUE INDEX mdl_locachuscomm_id_pk ON public.mdl_local_chuspasocial_comment USING btree (id)
+ mdl_local_chuspasocial_comment   | mdl_locachuscomm_pos_ix        | CREATE INDEX mdl_locachuscomm_pos_ix ON public.mdl_local_chuspasocial_comment USING btree (postid)
+ mdl_local_chuspasocial_comment   | mdl_locachuscomm_use_ix        | CREATE INDEX mdl_locachuscomm_use_ix ON public.mdl_local_chuspasocial_comment USING btree (userid)
+ mdl_local_chuspasocial_follow    | mdl_locachusfoll_id_pk         | CREATE UNIQUE INDEX mdl_locachusfoll_id_pk ON public.mdl_local_chuspasocial_follow USING btree (id)
+ mdl_local_chuspasocial_follow    | mdl_locachusfoll_iteite_ix     | CREATE INDEX mdl_locachusfoll_iteite_ix ON public.mdl_local_chuspasocial_follow USING btree (itemtype, itemid)
+ mdl_local_chuspasocial_follow    | mdl_locachusfoll_useiteite_uix | CREATE UNIQUE INDEX mdl_locachusfoll_useiteite_uix ON public.mdl_local_chuspasocial_follow USING btree (userid, itemtype, itemid)
+ mdl_local_chuspasocial_listing   | mdl_locachuslist_id_pk         | CREATE UNIQUE INDEX mdl_locachuslist_id_pk ON public.mdl_local_chuspasocial_listing USING btree (id)
+ mdl_local_chuspasocial_listing   | mdl_locachuslist_statim_ix     | CREATE INDEX mdl_locachuslist_statim_ix ON public.mdl_local_chuspasocial_listing USING btree (status, timecreated)
+ mdl_local_chuspasocial_listing   | mdl_locachuslist_use_ix        | CREATE INDEX mdl_locachuslist_use_ix ON public.mdl_local_chuspasocial_listing USING btree (userid)
+ mdl_local_chuspasocial_lstcourse | mdl_locachuslstc_cou_ix        | CREATE INDEX mdl_locachuslstc_cou_ix ON public.mdl_local_chuspasocial_lstcourse USING btree (courseid)
+ mdl_local_chuspasocial_lstcourse | mdl_locachuslstc_id_pk         | CREATE UNIQUE INDEX mdl_locachuslstc_id_pk ON public.mdl_local_chuspasocial_lstcourse USING btree (id)
+ mdl_local_chuspasocial_lstcourse | mdl_locachuslstc_liscou_uix    | CREATE UNIQUE INDEX mdl_locachuslstc_liscou_uix ON public.mdl_local_chuspasocial_lstcourse USING btree (listingid, courseid)
+ mdl_local_chuspasocial_post      | mdl_locachuspost_coutim_ix     | CREATE INDEX mdl_locachuspost_coutim_ix ON public.mdl_local_chuspasocial_post USING btree (courseid, timecreated)
+ mdl_local_chuspasocial_post      | mdl_locachuspost_id_pk         | CREATE UNIQUE INDEX mdl_locachuspost_id_pk ON public.mdl_local_chuspasocial_post USING btree (id)
+ mdl_local_chuspasocial_post      | mdl_locachuspost_use_ix        | CREATE INDEX mdl_locachuspost_use_ix ON public.mdl_local_chuspasocial_post USING btree (userid)
+ mdl_local_chuspasocial_reaction  | mdl_locachusreac_id_pk         | CREATE UNIQUE INDEX mdl_locachusreac_id_pk ON public.mdl_local_chuspasocial_reaction USING btree (id)
+ mdl_local_chuspasocial_reaction  | mdl_locachusreac_pos_ix        | CREATE INDEX mdl_locachusreac_pos_ix ON public.mdl_local_chuspasocial_reaction USING btree (postid)
+ mdl_local_chuspasocial_reaction  | mdl_locachusreac_posuse_uix    | CREATE UNIQUE INDEX mdl_locachusreac_posuse_uix ON public.mdl_local_chuspasocial_reaction USING btree (postid, userid)
+ mdl_local_chuspasocial_reaction  | mdl_locachusreac_use_ix        | CREATE INDEX mdl_locachusreac_use_ix ON public.mdl_local_chuspasocial_reaction USING btree (userid)
+ mdl_local_chuspasocial_report    | mdl_locachusrepo_id_pk         | CREATE UNIQUE INDEX mdl_locachusrepo_id_pk ON public.mdl_local_chuspasocial_report USING btree (id)
+ mdl_local_chuspasocial_report    | mdl_locachusrepo_iteite_ix     | CREATE INDEX mdl_locachusrepo_iteite_ix ON public.mdl_local_chuspasocial_report USING btree (itemtype, itemid)
+ mdl_local_chuspasocial_report    | mdl_locachusrepo_sta_ix        | CREATE INDEX mdl_locachusrepo_sta_ix ON public.mdl_local_chuspasocial_report USING btree (status)
+(22 filas)
+
+Comparación con src/db/install.xml (e555b43245f97364ed932dea7bdca06c8cabaec7):
+local_chuspasocial_reaction: 5 campos, indices [('único', 'id'), ('único', 'postid,userid')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_comment: 8 campos, indices [('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_post: 9 campos, indices [('no único', 'courseid,timecreated'), ('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'userid')]; foraneas en XMLDB: [('userid', 'user')] -> COINCIDE
+local_chuspasocial_lstcourse: 3 campos, indices [('no único', 'courseid'), ('único', 'id'), ('único', 'listingid,courseid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_report: 9 campos, indices [('no único', 'itemtype,itemid'), ('no único', 'status'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_listing: 13 campos, indices [('no único', 'status,timecreated'), ('no único', 'userid'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_follow: 5 campos, indices [('no único', 'itemtype,itemid'), ('único', 'id'), ('único', 'userid,itemtype,itemid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+RESULTADO: todas las tablas coinciden con install.xml
+== moodle_ins_cli_pg
+            tablename             |           indexname            |                                                             indexdef                                                              
+----------------------------------+--------------------------------+-----------------------------------------------------------------------------------------------------------------------------------
+ mdl_local_chuspasocial_comment   | mdl_locachuscomm_id_pk         | CREATE UNIQUE INDEX mdl_locachuscomm_id_pk ON public.mdl_local_chuspasocial_comment USING btree (id)
+ mdl_local_chuspasocial_comment   | mdl_locachuscomm_pos_ix        | CREATE INDEX mdl_locachuscomm_pos_ix ON public.mdl_local_chuspasocial_comment USING btree (postid)
+ mdl_local_chuspasocial_comment   | mdl_locachuscomm_use_ix        | CREATE INDEX mdl_locachuscomm_use_ix ON public.mdl_local_chuspasocial_comment USING btree (userid)
+ mdl_local_chuspasocial_follow    | mdl_locachusfoll_id_pk         | CREATE UNIQUE INDEX mdl_locachusfoll_id_pk ON public.mdl_local_chuspasocial_follow USING btree (id)
+ mdl_local_chuspasocial_follow    | mdl_locachusfoll_iteite_ix     | CREATE INDEX mdl_locachusfoll_iteite_ix ON public.mdl_local_chuspasocial_follow USING btree (itemtype, itemid)
+ mdl_local_chuspasocial_follow    | mdl_locachusfoll_useiteite_uix | CREATE UNIQUE INDEX mdl_locachusfoll_useiteite_uix ON public.mdl_local_chuspasocial_follow USING btree (userid, itemtype, itemid)
+ mdl_local_chuspasocial_listing   | mdl_locachuslist_id_pk         | CREATE UNIQUE INDEX mdl_locachuslist_id_pk ON public.mdl_local_chuspasocial_listing USING btree (id)
+ mdl_local_chuspasocial_listing   | mdl_locachuslist_statim_ix     | CREATE INDEX mdl_locachuslist_statim_ix ON public.mdl_local_chuspasocial_listing USING btree (status, timecreated)
+ mdl_local_chuspasocial_listing   | mdl_locachuslist_use_ix        | CREATE INDEX mdl_locachuslist_use_ix ON public.mdl_local_chuspasocial_listing USING btree (userid)
+ mdl_local_chuspasocial_lstcourse | mdl_locachuslstc_cou_ix        | CREATE INDEX mdl_locachuslstc_cou_ix ON public.mdl_local_chuspasocial_lstcourse USING btree (courseid)
+ mdl_local_chuspasocial_lstcourse | mdl_locachuslstc_id_pk         | CREATE UNIQUE INDEX mdl_locachuslstc_id_pk ON public.mdl_local_chuspasocial_lstcourse USING btree (id)
+ mdl_local_chuspasocial_lstcourse | mdl_locachuslstc_liscou_uix    | CREATE UNIQUE INDEX mdl_locachuslstc_liscou_uix ON public.mdl_local_chuspasocial_lstcourse USING btree (listingid, courseid)
+ mdl_local_chuspasocial_post      | mdl_locachuspost_coutim_ix     | CREATE INDEX mdl_locachuspost_coutim_ix ON public.mdl_local_chuspasocial_post USING btree (courseid, timecreated)
+ mdl_local_chuspasocial_post      | mdl_locachuspost_id_pk         | CREATE UNIQUE INDEX mdl_locachuspost_id_pk ON public.mdl_local_chuspasocial_post USING btree (id)
+ mdl_local_chuspasocial_post      | mdl_locachuspost_use_ix        | CREATE INDEX mdl_locachuspost_use_ix ON public.mdl_local_chuspasocial_post USING btree (userid)
+ mdl_local_chuspasocial_reaction  | mdl_locachusreac_id_pk         | CREATE UNIQUE INDEX mdl_locachusreac_id_pk ON public.mdl_local_chuspasocial_reaction USING btree (id)
+ mdl_local_chuspasocial_reaction  | mdl_locachusreac_pos_ix        | CREATE INDEX mdl_locachusreac_pos_ix ON public.mdl_local_chuspasocial_reaction USING btree (postid)
+ mdl_local_chuspasocial_reaction  | mdl_locachusreac_posuse_uix    | CREATE UNIQUE INDEX mdl_locachusreac_posuse_uix ON public.mdl_local_chuspasocial_reaction USING btree (postid, userid)
+ mdl_local_chuspasocial_reaction  | mdl_locachusreac_use_ix        | CREATE INDEX mdl_locachusreac_use_ix ON public.mdl_local_chuspasocial_reaction USING btree (userid)
+ mdl_local_chuspasocial_report    | mdl_locachusrepo_id_pk         | CREATE UNIQUE INDEX mdl_locachusrepo_id_pk ON public.mdl_local_chuspasocial_report USING btree (id)
+ mdl_local_chuspasocial_report    | mdl_locachusrepo_iteite_ix     | CREATE INDEX mdl_locachusrepo_iteite_ix ON public.mdl_local_chuspasocial_report USING btree (itemtype, itemid)
+ mdl_local_chuspasocial_report    | mdl_locachusrepo_sta_ix        | CREATE INDEX mdl_locachusrepo_sta_ix ON public.mdl_local_chuspasocial_report USING btree (status)
+(22 filas)
+
+Comparación con src/db/install.xml (e555b43245f97364ed932dea7bdca06c8cabaec7):
+local_chuspasocial_reaction: 5 campos, indices [('único', 'id'), ('único', 'postid,userid')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_comment: 8 campos, indices [('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_post: 9 campos, indices [('no único', 'courseid,timecreated'), ('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'userid')]; foraneas en XMLDB: [('userid', 'user')] -> COINCIDE
+local_chuspasocial_lstcourse: 3 campos, indices [('no único', 'courseid'), ('único', 'id'), ('único', 'listingid,courseid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_report: 9 campos, indices [('no único', 'itemtype,itemid'), ('no único', 'status'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_listing: 13 campos, indices [('no único', 'status,timecreated'), ('no único', 'userid'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_follow: 5 campos, indices [('no único', 'itemtype,itemid'), ('único', 'id'), ('único', 'userid,itemtype,itemid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+RESULTADO: todas las tablas coinciden con install.xml

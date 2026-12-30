@@ -1,0 +1,10 @@
+[soc1367_a] Formulario antes de publicar: archivos = ninguno; etiquetas = × soc1367cursos
+[soc1367_a] Publicar «SOC1367 Etiqueta Curso A» en /local/chuspasocial/course.php?id=2 -> http://localhost:8084/local/chuspasocial/course.php?id=2 HTTP 200 | validación: sin errores
+[soc1367_b] Formulario antes de publicar: archivos = ninguno; etiquetas = × soc1367cursos
+[soc1367_b] Publicar «SOC1367 Etiqueta Curso B» en /local/chuspasocial/course.php?id=3 -> http://localhost:8084/local/chuspasocial/course.php?id=3 HTTP 200 | validación: sin errores
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/tag.php?tag=soc1367cursos -> HTTP 200 | titulo: soc1367cursos | chuspaqa | recarga
+[soc1367_a] Publicaciones visibles: 0
+[soc1367_b] GET http://localhost:8084/local/chuspasocial/tag.php?tag=soc1367cursos -> HTTP 200 | titulo: soc1367cursos | chuspaqa | recarga
+[soc1367_b] Publicaciones visibles: 0
+[soc1367_docente] GET http://localhost:8084/local/chuspasocial/tag.php?tag=soc1367cursos -> HTTP 200 | titulo: soc1367cursos | chuspaqa | recarga
+[soc1367_docente] Publicaciones visibles: 0

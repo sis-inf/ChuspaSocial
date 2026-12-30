@@ -1,0 +1,4 @@
+[soc1367_a] Publicar «SOC1367 General Alfa» en /local/chuspasocial/index.php -> http://localhost:8084/local/chuspasocial/index.php HTTP 200 | validación: sin errores
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | recarga
+[soc1367_a] Publicaciones visibles: 1
+#1 Estudiante Alfa (25 de diciembre de 2026, 13:38): SOC1367 General Alfa | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.

@@ -1,0 +1,8 @@
+[estudiante_evt1] GET http://localhost:8083/local/chuspasocial/course.php?id=2 -> HTTP 200 | titulo: CURSO_EVT_A | chuspaqa
+Contador inicial: 0
+Tras el clic: contador = 0, aria-pressed = false, peticiones AJAX = core_output_load_template_with_dependencies, core_output_load_template_with_dependencies,core_output_load_template_with_dependencies,core_output_load_template_with_dependencies,core_output_load_template_with_dependencies,core_output_load_template_with_dependencies
+[estudiante_evt1] GET http://localhost:8083/local/chuspasocial/course.php?id=2 -> HTTP 200 | titulo: CURSO_EVT_A | chuspaqa | tras recargar, contador = 0
+[admin] GET http://localhost:8083/report/log/index.php?chooselog=1&showusers=0&showcourses=0&id=2&user=&date=0&modid=&modaction=&origin=&edulevel=-1&logreader=logstore_standard -> HTTP 200 | titulo: CURSO_EVT_A: Registros | chuspaqa | filas de ChuspaSocial: 1
+Hora | Usuario | Afectado | Contexto | Componente | Evento | Descripción
+25 diciembre 2026, 1:35:35 PM | Estudiante1 EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Publicación creada | The user with id '4' created the post with id '2'.
+Entradas «Reacción añadida»: 0

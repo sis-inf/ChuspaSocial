@@ -1,0 +1,11 @@
+/local/chuspasocial/marketplace.php?tab=search&search=PERF-LIBRO&page=0: carga inicial 212 ms; 10 recargas: 210, 245, 217, 208, 226, 204, 206, 219, 240, 237 ms; primera 210 ms, décima 237 ms; mismo contenido y orden en todas: true
+[perf_est1] GET http://localhost:8082/local/chuspasocial/marketplace.php?tab=search&search=PERF-LIBRO&page=0 -> HTTP 200 | titulo: Marketplace | chuspaqa | 20 elementos; documento 204 ms
+Orden: 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27
+[perf_est1] GET http://localhost:8082/local/chuspasocial/marketplace.php?tab=search&search=PERF-LIBRO&page=1 -> HTTP 200 | titulo: Marketplace | chuspaqa | al pulsar «Siguiente»: 20 elementos
+Orden: 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 09, 08, 07
+Siguiente: true; Anterior: true
+Término conservado: PERF-LIBRO
+[perf_est1] GET http://localhost:8082/local/chuspasocial/marketplace.php?tab=search&search=PERF-LIBRO&page=2 -> HTTP 200 | titulo: Marketplace | chuspaqa | al pulsar «Siguiente»: 6 elementos
+Orden: 06, 05, 04, 03, 02, 01
+Siguiente: false; Anterior: true
+Término conservado: PERF-LIBRO

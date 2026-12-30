@@ -1,0 +1,5 @@
+[perf_est1] GET http://localhost:8082/local/chuspasocial/marketplace.php?tab=search&search= -> HTTP 200 | titulo: Marketplace | chuspaqa | búsqueda «»: 0 anuncios; aviso: Buscar libros; documento 210 ms
+[perf_est1] GET http://localhost:8082/local/chuspasocial/marketplace.php?tab=search&search=%25 -> HTTP 200 | titulo: Marketplace | chuspaqa | búsqueda «%»: 0 anuncios; aviso: No hay libros disponibles.; documento 255 ms
+[perf_est1] GET http://localhost:8082/local/chuspasocial/marketplace.php?tab=search&search=_ -> HTTP 200 | titulo: Marketplace | chuspaqa | búsqueda «_»: 0 anuncios; aviso: No hay libros disponibles.; documento 214 ms
+[perf_est1] GET http://localhost:8082/local/chuspasocial/marketplace.php?tab=search&search=%27+OR+%271%27%3D%271 -> HTTP 200 | titulo: Marketplace | chuspaqa | búsqueda «' OR '1'='1»: 0 anuncios; aviso: No hay libros disponibles.; documento 217 ms
+[perf_est1] GET http://localhost:8082/local/chuspasocial/marketplace.php?tab=search&search=NOEXISTE-999 -> HTTP 200 | titulo: Marketplace | chuspaqa | búsqueda «NOEXISTE-999»: 0 anuncios; aviso: No hay libros disponibles.; documento 210 ms

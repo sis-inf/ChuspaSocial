@@ -1,0 +1,45 @@
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+IDs reales: U=4 P=1 L=1
+V=5 C=2
+> Intento 1: INSERT INTO mdl_local_chuspasocial_reaction (postid,userid,type,timecreated) VALUES (1,4,'like',1700000000);
+INSERT 0 1
+[aceptado]
+> Intento 2: INSERT INTO mdl_local_chuspasocial_reaction (postid,userid,type,timecreated) VALUES (1,4,'like',1700000000);
+ERROR:  duplicate key value violates unique constraint "mdl_locachusreac_posuse_uix"
+DETALLE:  Key (postid, userid)=(1, 4) already exists.
+[rechazado]
+> Intento 1: INSERT INTO mdl_local_chuspasocial_lstcourse (listingid,courseid) VALUES (1,2);
+INSERT 0 1
+[aceptado]
+> Intento 2: INSERT INTO mdl_local_chuspasocial_lstcourse (listingid,courseid) VALUES (1,2);
+ERROR:  duplicate key value violates unique constraint "mdl_locachuslstc_liscou_uix"
+DETALLE:  Key (listingid, courseid)=(1, 2) already exists.
+[rechazado]
+> Intento 1: INSERT INTO mdl_local_chuspasocial_follow (userid,itemtype,itemid,timecreated) VALUES (4,'user',5,1700000000);
+INSERT 0 1
+[aceptado]
+> Intento 2: INSERT INTO mdl_local_chuspasocial_follow (userid,itemtype,itemid,timecreated) VALUES (4,'user',5,1700000000);
+ERROR:  duplicate key value violates unique constraint "mdl_locachusfoll_useiteite_uix"
+DETALLE:  Key (userid, itemtype, itemid)=(4, user, 5) already exists.
+[rechazado]
+   tabla   | filas 
+-----------+-------
+ reaction  |     1
+ lstcourse |     1
+ follow    |     1
+(3 filas)
+
+[snapshot restaurado en moodle_ins_cli_pg]
+   tabla   | filas 
+-----------+-------
+ comment   |     0
+ follow    |     0
+ listing   |     0
+ lstcourse |     0
+ post      |     0
+ reaction  |     0
+ report    |     0
+(7 filas)
+

@@ -1,0 +1,8 @@
+[admin] GET http://localhost:8081/admin/settings.php?section=local_chuspasocial -> HTTP 200 | titulo: ChuspaSocial | Extensiones locales | Extensiones | Administración | chuspaqa | abierto desde Administración del sitio > Plugins > Plugins locales > ChuspaSocial
+[
+ "Moneda = BOB (Valor por defecto: BOB)",
+ "Habilitar el mercado = marcado (Valor por defecto: Sí)",
+ "Publicaciones por página = 20 (Valor por defecto: 20)",
+ "Longitud máxima de las publicaciones = 2000 (Valor por defecto: 2000)",
+ "Número máximo de imágenes por publicación = 4 (Valor por defecto: 4)"
+]

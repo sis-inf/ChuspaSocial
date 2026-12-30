@@ -1,0 +1,96 @@
+== moodle_ins_old_b (origen 3bc76d0), antes de actualizar
+IDs reales: U=4 P=1 L=1
+-- mdl_local_chuspasocial_post
+*************************** 1. row ***************************
+           id: 1
+       userid: 4
+     courseid: 0
+         type: post
+      content: INS-POST-16
+contentformat: 0
+       hidden: 0
+  timecreated: 1700000000
+ timemodified: 1700000000
+-- mdl_local_chuspasocial_comment
+*************************** 1. row ***************************
+           id: 1
+       postid: 1
+       userid: 4
+      content: INS-COMMENT-16
+contentformat: 0
+  timecreated: 1700000000
+ timemodified: 1700000000
+-- mdl_local_chuspasocial_listing
+*************************** 1. row ***************************
+               id: 1
+           userid: 4
+            title: INS-LIBRO-16
+           author: Autor QA
+      description: NULL
+descriptionformat: 1
+            price: 12.50
+  externalcontact: NULL
+         category: QA
+           status: available
+      timecreated: 1700000000
+     timemodified: 1700000000
++-----------+-------+
+| tabla     | filas |
++-----------+-------+
+| comment   |     1 |
+| follow    |     0 |
+| listing   |     1 |
+| lstcourse |     0 |
+| post      |     1 |
+| reaction  |     0 |
+| report    |     0 |
++-----------+-------+
+
+== moodle_ins_old_b, después de actualizar a e555b43245f97364ed932dea7bdca06c8cabaec7
+-- mdl_local_chuspasocial_post
+*************************** 1. row ***************************
+           id: 1
+       userid: 4
+     courseid: 0
+         type: post
+      content: INS-POST-16
+contentformat: 0
+       hidden: 0
+  timecreated: 1700000000
+ timemodified: 1700000000
+-- mdl_local_chuspasocial_comment
+*************************** 1. row ***************************
+           id: 1
+       postid: 1
+       userid: 4
+      content: INS-COMMENT-16
+contentformat: 0
+  timecreated: 1700000000
+ timemodified: 1700000000
+       hidden: 0
+-- mdl_local_chuspasocial_listing
+*************************** 1. row ***************************
+               id: 1
+           userid: 4
+            title: INS-LIBRO-16
+           author: Autor QA
+      description: NULL
+descriptionformat: 1
+            price: 12.50
+  externalcontact: NULL
+         category: QA
+           status: available
+      timecreated: 1700000000
+     timemodified: 1700000000
+           hidden: 0
++-----------+-------+
+| tabla     | filas |
++-----------+-------+
+| comment   |     1 |
+| follow    |     0 |
+| listing   |     1 |
+| lstcourse |     0 |
+| post      |     1 |
+| reaction  |     0 |
+| report    |     0 |
++-----------+-------+

@@ -1,0 +1,30 @@
+[soc1367_b] Publicar «SOC1367 Curso B» en /local/chuspasocial/course.php?id=3 -> http://localhost:8084/local/chuspasocial/course.php?id=3 HTTP 200 | validación: sin errores
+[soc1367_b] GET http://localhost:8084/local/chuspasocial/course.php?id=3 -> HTTP 200 | titulo: Curso Social B | chuspaqa | recarga
+[soc1367_b] Publicaciones visibles: 1
+#7 Estudiante Beta (25 de diciembre de 2026, 13:39): SOC1367 Curso B | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+[soc1367_b] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | recarga
+[soc1367_b] Publicaciones visibles: 6
+#7 Estudiante Beta (25 de diciembre de 2026, 13:39): SOC1367 Curso B | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#5 Estudiante Alfa (25 de diciembre de 2026, 13:39): SOC1367 Cuatro imagenes | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#4 Estudiante Alfa (25 de diciembre de 2026, 13:38): SOC1367 Imagen individual | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#3 Estudiante Alfa (25 de diciembre de 2026, 13:38): AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… [2000 caracteres] | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#2 Estudiante Alfa (25 de diciembre de 2026, 13:38): A | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#1 Estudiante Alfa (25 de diciembre de 2026, 13:38): SOC1367 General Alfa | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+Beta ve «SOC1367 Curso A» en el muro general: false
+[soc1367_b] GET http://localhost:8084/local/chuspasocial/profile.php?id=4 -> HTTP 200 | titulo: Estudiante Alfa | chuspaqa | aparece «SOC1367 Curso A»: false
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | recarga
+[soc1367_a] Publicaciones visibles: 6
+#6 Estudiante Alfa (25 de diciembre de 2026, 13:39): SOC1367 Curso A | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#5 Estudiante Alfa (25 de diciembre de 2026, 13:39): SOC1367 Cuatro imagenes | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#4 Estudiante Alfa (25 de diciembre de 2026, 13:38): SOC1367 Imagen individual | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#3 Estudiante Alfa (25 de diciembre de 2026, 13:38): AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… [2000 caracteres] | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#2 Estudiante Alfa (25 de diciembre de 2026, 13:38): A | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+#1 Estudiante Alfa (25 de diciembre de 2026, 13:38): SOC1367 General Alfa | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+Alfa ve «SOC1367 Curso B» en el muro general: false
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/profile.php?id=5 -> HTTP 200 | titulo: Estudiante Beta | chuspaqa | aparece «SOC1367 Curso B»: false
+[soc1367_docente] GET http://localhost:8084/local/chuspasocial/course.php?id=2 -> HTTP 200 | titulo: Curso Social A | chuspaqa | recarga
+[soc1367_docente] Publicaciones visibles: 1
+#6 Estudiante Alfa (25 de diciembre de 2026, 13:39): SOC1367 Curso A | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.
+[soc1367_docente] GET http://localhost:8084/local/chuspasocial/course.php?id=3 -> HTTP 200 | titulo: Curso Social B | chuspaqa | recarga
+[soc1367_docente] Publicaciones visibles: 1
+#7 Estudiante Beta (25 de diciembre de 2026, 13:39): SOC1367 Curso B | etiquetas: ninguna | imágenes: ninguna | reacciones: 0 | comentarios: Aún no hay comentarios.

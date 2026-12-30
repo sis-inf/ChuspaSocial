@@ -1,0 +1,48 @@
+IDs reales: U=4 P=1 L=1
+V=5 C=2
+> Intento 1: INSERT INTO mdl_local_chuspasocial_reaction (postid,userid,type,timecreated) VALUES (1,4,'like',1700000000);
+[aceptado]
+> Intento 2: INSERT INTO mdl_local_chuspasocial_reaction (postid,userid,type,timecreated) VALUES (1,4,'like',1700000000);
+--------------
+INSERT INTO mdl_local_chuspasocial_reaction (postid,userid,type,timecreated) VALUES (1,4,'like',1700000000)
+--------------
+
+ERROR 1062 (23000) at line 1: Duplicate entry '1-4' for key 'mdl_locachusreac_posuse_uix'
+[rechazado]
+> Intento 1: INSERT INTO mdl_local_chuspasocial_lstcourse (listingid,courseid) VALUES (1,2);
+[aceptado]
+> Intento 2: INSERT INTO mdl_local_chuspasocial_lstcourse (listingid,courseid) VALUES (1,2);
+--------------
+INSERT INTO mdl_local_chuspasocial_lstcourse (listingid,courseid) VALUES (1,2)
+--------------
+
+ERROR 1062 (23000) at line 1: Duplicate entry '1-2' for key 'mdl_locachuslstc_liscou_uix'
+[rechazado]
+> Intento 1: INSERT INTO mdl_local_chuspasocial_follow (userid,itemtype,itemid,timecreated) VALUES (4,'user',5,1700000000);
+[aceptado]
+> Intento 2: INSERT INTO mdl_local_chuspasocial_follow (userid,itemtype,itemid,timecreated) VALUES (4,'user',5,1700000000);
+--------------
+INSERT INTO mdl_local_chuspasocial_follow (userid,itemtype,itemid,timecreated) VALUES (4,'user',5,1700000000)
+--------------
+
+ERROR 1062 (23000) at line 1: Duplicate entry '4-user-5' for key 'mdl_locachusfoll_useiteite_uix'
+[rechazado]
++-----------+-------+
+| tabla     | filas |
++-----------+-------+
+| reaction  |     1 |
+| lstcourse |     1 |
+| follow    |     1 |
++-----------+-------+
+[snapshot restaurado en moodle_ins_cli]
++-----------+-------+
+| tabla     | filas |
++-----------+-------+
+| comment   |     0 |
+| follow    |     0 |
+| listing   |     0 |
+| lstcourse |     0 |
+| post      |     0 |
+| reaction  |     0 |
+| report    |     0 |
++-----------+-------+

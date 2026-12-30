@@ -1,0 +1,5 @@
+[invitado] GET http://localhost:8081/my/ -> HTTP 200 | titulo: Área personal (Invitado) | chuspaqa | navegacion principal: Página Principal | Calendario | Más
+[invitado] GET http://localhost:8081/local/chuspasocial/index.php -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Lo sentimos, pero no tiene los permisos para hacer esto (Ver ChuspaSocial). Más información sobre este error
+[invitado] GET http://localhost:8081/local/chuspasocial/marketplace.php -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Lo sentimos, pero no tiene los permisos para hacer esto (Ver el marketplace). Más información sobre este error
+[invitado] GET http://localhost:8081/local/chuspasocial/moderation.php -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Lo sentimos, pero no tiene los permisos para hacer esto (Moderar publicaciones y comentarios). Más información sobre este error
+[invitado] GET http://localhost:8081/admin/settings.php?section=local_chuspasocial -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Error de sección Más información sobre este error

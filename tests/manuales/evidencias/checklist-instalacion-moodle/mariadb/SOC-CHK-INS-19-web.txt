@@ -1,0 +1,17 @@
+[admin] GET http://localhost:8092/admin/plugins.php -> HTTP 200 | titulo: Vista general de extensiones | Extensiones | Administración | chuspaqa
+[admin] GET http://localhost:8092/admin/plugins.php?uninstall=local_chuspasocial&confirm=0&return=overview -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | después de «Desinstalar»
+Desinstalando ChuspaSocial
+Confirmar
+Está a punto de desinstalar la extensión ChuspaSocial. Esto eliminará por completo de la base de datos asociada todo lo relacionado con esta extensión, incluyendo su configuración, los registros, los archivos de usuario gestionados por la extensión, etc. No hay vuelta atrás y Moodle no crea por sí mismo ninguna copia de seguridad de recuperación. ¿Está SEGURO de que desea continuar?
+Cancelar
+Continuar
+[admin] GET http://localhost:8092/admin/plugins.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | después de confirmar
+Desinstalando ChuspaSocial
+local_chuspasocial
+Éxito
+×
+Descartar esta notificación
+Confirmar
+Todos los datos relacionados con la extensión ChuspaSocial han sido borrados de la base de datos. Para evitar que la extensión se vuelva a instalar automáticamente, ahora debe eliminar del servidor su carpeta C:\moodle-lab\t_cli/local/chuspasocial. ¿Desea eliminar la carpeta de la extensión ahora?
+Cancelar
+Continuar

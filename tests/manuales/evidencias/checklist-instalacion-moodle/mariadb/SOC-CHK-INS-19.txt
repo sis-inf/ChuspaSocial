@@ -1,0 +1,85 @@
+IDs reales: U=4 P=1 L=1
+== Antes de desinstalar
++---------+------------+
+| name    | value      |
++---------+------------+
+| version | 2026111200 |
++---------+------------+
++----------------------------------+
+| table_name                       |
++----------------------------------+
+| mdl_local_chuspasocial_comment   |
+| mdl_local_chuspasocial_follow    |
+| mdl_local_chuspasocial_listing   |
+| mdl_local_chuspasocial_lstcourse |
+| mdl_local_chuspasocial_post      |
+| mdl_local_chuspasocial_reaction  |
+| mdl_local_chuspasocial_report    |
++----------------------------------+
++-------------------------------------+---------+--------------+
+| name                                | captype | contextlevel |
++-------------------------------------+---------+--------------+
+| local/chuspasocial:comment          | write   |           10 |
+| local/chuspasocial:createlisting    | write   |           10 |
+| local/chuspasocial:follow           | write   |           10 |
+| local/chuspasocial:moderate         | write   |           10 |
+| local/chuspasocial:post             | write   |           10 |
+| local/chuspasocial:postannouncement | write   |           50 |
+| local/chuspasocial:react            | write   |           10 |
+| local/chuspasocial:report           | write   |           10 |
+| local/chuspasocial:view             | read    |           10 |
+| local/chuspasocial:viewmarketplace  | read    |           10 |
++-------------------------------------+---------+--------------+
++-----------+-------+
+| tabla     | filas |
++-----------+-------+
+| comment   |     1 |
+| follow    |     0 |
+| listing   |     1 |
+| lstcourse |     0 |
+| post      |     1 |
+| reaction  |     0 |
+| report    |     0 |
++-----------+-------+
++--------------+
+| username     |
++--------------+
+| guest        |
+| admin        |
+| docente_ins  |
+| estudiante_a |
+| estudiante_b |
++--------------+
++----+-----------+
+| id | shortname |
++----+-----------+
+|  1 | chuspaqa  |
+|  2 | INS-A     |
+|  3 | INS-B     |
++----+-----------+
+
+== Después de desinstalar y retirar la copia de local/chuspasocial
+[código de salida: 0]
+readme.txt
+upgrade.txt
++--------------------------+
+| restos_role_capabilities |
++--------------------------+
+|                        0 |
++--------------------------+
++--------------+
+| username     |
++--------------+
+| guest        |
+| admin        |
+| docente_ins  |
+| estudiante_a |
+| estudiante_b |
++--------------+
++----+-----------+
+| id | shortname |
++----+-----------+
+|  1 | chuspaqa  |
+|  2 | INS-A     |
+|  3 | INS-B     |
++----+-----------+

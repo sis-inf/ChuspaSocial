@@ -1,0 +1,74 @@
+== Antes de reinstalar
+-->local_chuspasocial
+++ Éxito (1,56 segundos) ++
+-->upgrade_noncore()
+++ external_update_services: Éxito (1,97 segundos) ++
+++ Éxito (3,30 segundos) ++
+== Configurando los nuevos valores por defecto ==
+Nueva configuración: local_chuspasocial/currency
+Nueva configuración: local_chuspasocial/enablemarketplace
+Nueva configuración: local_chuspasocial/postsperpage
+Nueva configuración: local_chuspasocial/maxpostlength
+Nueva configuración: local_chuspasocial/maxpostimages
+Actualización a través de línea de comandos desde 4.5.17+ (Build: 20261215) (2024100717.01) a 4.5.17+ (Build: 20261215) (2024100717.01) finalizada con éxito.
+[código de salida: 0]
+[código de salida: 0]
++---------+------------+
+| name    | value      |
++---------+------------+
+| version | 2026111200 |
++---------+------------+
++----------------------------------+
+| table_name                       |
++----------------------------------+
+| mdl_local_chuspasocial_comment   |
+| mdl_local_chuspasocial_follow    |
+| mdl_local_chuspasocial_listing   |
+| mdl_local_chuspasocial_lstcourse |
+| mdl_local_chuspasocial_post      |
+| mdl_local_chuspasocial_reaction  |
+| mdl_local_chuspasocial_report    |
++----------------------------------+
++-----------+-------+
+| tabla     | filas |
++-----------+-------+
+| comment   |     0 |
+| follow    |     0 |
+| listing   |     0 |
+| lstcourse |     0 |
+| post      |     0 |
+| reaction  |     0 |
+| report    |     0 |
++-----------+-------+
+local_chuspasocial_reaction: 5 campos, indices [('único', 'id'), ('único', 'postid,userid')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_comment: 8 campos, indices [('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_post: 9 campos, indices [('no único', 'courseid,timecreated'), ('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'userid')]; foraneas en XMLDB: [('userid', 'user')] -> COINCIDE
+local_chuspasocial_lstcourse: 3 campos, indices [('no único', 'courseid'), ('único', 'id'), ('único', 'listingid,courseid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_report: 9 campos, indices [('no único', 'itemtype,itemid'), ('no único', 'status'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_listing: 13 campos, indices [('no único', 'status,timecreated'), ('no único', 'userid'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_follow: 5 campos, indices [('no único', 'itemtype,itemid'), ('único', 'id'), ('único', 'userid,itemtype,itemid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+RESULTADO: todas las tablas coinciden con install.xml
++-------------------------------------+---------+--------------+
+| name                                | captype | contextlevel |
++-------------------------------------+---------+--------------+
+| local/chuspasocial:comment          | write   |           10 |
+| local/chuspasocial:createlisting    | write   |           10 |
+| local/chuspasocial:follow           | write   |           10 |
+| local/chuspasocial:moderate         | write   |           10 |
+| local/chuspasocial:post             | write   |           10 |
+| local/chuspasocial:postannouncement | write   |           50 |
+| local/chuspasocial:react            | write   |           10 |
+| local/chuspasocial:report           | write   |           10 |
+| local/chuspasocial:view             | read    |           10 |
+| local/chuspasocial:viewmarketplace  | read    |           10 |
++-------------------------------------+---------+--------------+
++-------------+
+| ins_post_16 |
++-------------+
+|           0 |
++-------------+
++--------------+
+| ins_libro_16 |
++--------------+
+|            0 |
++--------------+

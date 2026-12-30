@@ -1,0 +1,13 @@
+[admin] Desmarca «Habilitar el mercado» y guarda -> Cambios actualizados
+×
+Descartar esta notificación; casilla marcada tras guardar: false
+[estudiante_cfg1] GET http://localhost:8081/local/chuspasocial/marketplace.php -> HTTP 200 | titulo: Marketplace | chuspaqa
+Texto de la página:
+Marketplace
+El marketplace está deshabilitado.
+×
+Descartar esta notificación
+Botón «Publicar libro»: false; pestañas: false; anuncios: false
+[admin] Marca «Habilitar el mercado» y guarda -> Cambios actualizados
+×
+Descartar esta notificación; casilla marcada tras guardar: true

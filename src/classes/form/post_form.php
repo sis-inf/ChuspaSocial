@@ -71,7 +71,7 @@ class post_form extends \moodleform {
             get_string('postimages', 'local_chuspasocial'),
             null,
             [
-                'accepted_types' => ['jpg', 'png', 'webp'],
+                'accepted_types' => ['.jpg', '.png', '.webp'],
                 'maxfiles' => (int) get_config('local_chuspasocial', 'maxpostimages') ?: 5,
                 'subdirs' => false,
                 'return_types' => FILE_INTERNAL | FILE_EXTERNAL,

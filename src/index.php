@@ -28,6 +28,7 @@ use local_chuspasocial\external\post_exporter;
 use local_chuspasocial\form\post_form;
 use local_chuspasocial\local\persistent\post;
 use local_chuspasocial\local\post_service;
+use local_chuspasocial\local\reaction_service;
 
 require_login();
 
@@ -43,6 +44,9 @@ $PAGE->set_title(get_string('pluginname', 'local_chuspasocial'));
 $PAGE->set_heading(get_string('pluginname', 'local_chuspasocial'));
 $PAGE->requires->js_call_amd('local_chuspasocial/report', 'init');
 $PAGE->requires->js_call_amd('local_chuspasocial/wall', 'init');
+$PAGE->requires->js_call_amd('local_chuspasocial/comments', 'init');
+$PAGE->requires->js_call_amd('local_chuspasocial/reactions', 'init');
+$PAGE->requires->string_for_js('errorsavingrequest', 'error');
 
 // Display the form only to users allowed to publish.
 $canpost = has_capability('local/chuspasocial:post', $context);
@@ -60,7 +64,7 @@ if ($canpost) {
         $format = $data->content['format'];
 
         // Create a publication in the general wall.
-        post_service::create_post(0, $content, $format);
+        post_service::create_post(0, $content, $format, (int) ($data->images ?? 0));
 
         // Prevent duplicate submissions when refreshing the page.
         redirect(new moodle_url('/local/chuspasocial/index.php'));
@@ -79,6 +83,11 @@ foreach (post_service::get_general_feed($page, $perpage) as $item) {
 // Most recent posts first.
 usort($records, fn($a, $b) => (int) $b->timecreated <=> (int) $a->timecreated);
 
+// Load reaction counts and the current user's reactions in batch.
+$postids = array_map(fn($record) => (int) $record->id, $records);
+$counts = reaction_service::count_for_posts($postids);
+$mine = reaction_service::has_reacted_many($postids);
+
 // Export each post with the data that the wall template needs.
 $posts = [];
 foreach ($records as $record) {
@@ -93,8 +102,14 @@ foreach ($records as $record) {
         $postcontext = $context;
     }
 
-    $exporter = new post_exporter($record, ['context' => $postcontext, 'author' => $author]);
+    $exporter = new post_exporter($record, [
+        'context' => $postcontext,
+        'author' => $author,
+        'reactions' => (int) ($counts[$record->id] ?? 0),
+        'hasreacted' => (bool) ($mine[$record->id] ?? false),
+    ]);
     $data = (array) $exporter->export($OUTPUT);
+    $data['postid'] = (int) $record->id;
 
     // The exporter gives the raw content: format it for the template.
     $data['content'] = format_text($data['content'], $data['contentformat'], ['context' => $postcontext]);

@@ -1,0 +1,132 @@
+== moodle_ins_web_pg
+            table_name            |    column_name    |     data_type     | is_nullable |                        column_default                        | len | prec | esc 
+----------------------------------+-------------------+-------------------+-------------+--------------------------------------------------------------+-----+------+-----
+ mdl_local_chuspasocial_comment   | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_comment_id_seq'::regclass)   |     |   64 |   0
+ mdl_local_chuspasocial_comment   | postid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_comment   | userid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_comment   | content           | text              | NO          |                                                              |     |      |    
+ mdl_local_chuspasocial_comment   | contentformat     | smallint          | NO          | 0                                                            |     |   16 |   0
+ mdl_local_chuspasocial_comment   | timecreated       | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_comment   | timemodified      | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_comment   | hidden            | smallint          | NO          | 0                                                            |     |   16 |   0
+ mdl_local_chuspasocial_follow    | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_follow_id_seq'::regclass)    |     |   64 |   0
+ mdl_local_chuspasocial_follow    | userid            | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_follow    | itemtype          | character varying | NO          | ''::character varying                                        |  10 |      |    
+ mdl_local_chuspasocial_follow    | itemid            | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_follow    | timecreated       | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_listing   | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_listing_id_seq'::regclass)   |     |   64 |   0
+ mdl_local_chuspasocial_listing   | userid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_listing   | title             | character varying | NO          | ''::character varying                                        | 255 |      |    
+ mdl_local_chuspasocial_listing   | author            | character varying | NO          | ''::character varying                                        | 255 |      |    
+ mdl_local_chuspasocial_listing   | description       | text              | YES         |                                                              |     |      |    
+ mdl_local_chuspasocial_listing   | descriptionformat | smallint          | NO          | 1                                                            |     |   16 |   0
+ mdl_local_chuspasocial_listing   | price             | numeric           | NO          | 0                                                            |     |   10 |   2
+ mdl_local_chuspasocial_listing   | externalcontact   | character varying | YES         |                                                              | 255 |      |    
+ mdl_local_chuspasocial_listing   | category          | character varying | YES         |                                                              | 100 |      |    
+ mdl_local_chuspasocial_listing   | status            | character varying | NO          | 'available'::character varying                               |  20 |      |    
+ mdl_local_chuspasocial_listing   | timecreated       | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_listing   | timemodified      | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_listing   | hidden            | smallint          | NO          | 0                                                            |     |   16 |   0
+ mdl_local_chuspasocial_lstcourse | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_lstcourse_id_seq'::regclass) |     |   64 |   0
+ mdl_local_chuspasocial_lstcourse | listingid         | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_lstcourse | courseid          | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_post      | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_post_id_seq'::regclass)      |     |   64 |   0
+ mdl_local_chuspasocial_post      | userid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_post      | courseid          | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_post      | type              | character varying | NO          | 'post'::character varying                                    |  20 |      |    
+ mdl_local_chuspasocial_post      | content           | text              | NO          |                                                              |     |      |    
+ mdl_local_chuspasocial_post      | contentformat     | smallint          | NO          | 0                                                            |     |   16 |   0
+ mdl_local_chuspasocial_post      | hidden            | smallint          | NO          | 0                                                            |     |   16 |   0
+ mdl_local_chuspasocial_post      | timecreated       | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_post      | timemodified      | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_reaction  | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_reaction_id_seq'::regclass)  |     |   64 |   0
+ mdl_local_chuspasocial_reaction  | postid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_reaction  | userid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_reaction  | type              | character varying | NO          | 'like'::character varying                                    |  20 |      |    
+ mdl_local_chuspasocial_reaction  | timecreated       | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_report    | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_report_id_seq'::regclass)    |     |   64 |   0
+ mdl_local_chuspasocial_report    | itemtype          | character varying | NO          | ''::character varying                                        |  20 |      |    
+ mdl_local_chuspasocial_report    | itemid            | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_report    | reporterid        | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_report    | reason            | text              | NO          |                                                              |     |      |    
+ mdl_local_chuspasocial_report    | status            | character varying | NO          | 'open'::character varying                                    |  20 |      |    
+ mdl_local_chuspasocial_report    | resolvedby        | bigint            | YES         |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_report    | timecreated       | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_report    | timeresolved      | bigint            | YES         |                                                              |     |   64 |   0
+(52 filas)
+
+Comparación con src/db/install.xml (e555b43245f97364ed932dea7bdca06c8cabaec7):
+local_chuspasocial_reaction: 5 campos, indices [('único', 'id'), ('único', 'postid,userid')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_comment: 8 campos, indices [('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_post: 9 campos, indices [('no único', 'courseid,timecreated'), ('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'userid')]; foraneas en XMLDB: [('userid', 'user')] -> COINCIDE
+local_chuspasocial_lstcourse: 3 campos, indices [('no único', 'courseid'), ('único', 'id'), ('único', 'listingid,courseid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_report: 9 campos, indices [('no único', 'itemtype,itemid'), ('no único', 'status'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_listing: 13 campos, indices [('no único', 'status,timecreated'), ('no único', 'userid'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_follow: 5 campos, indices [('no único', 'itemtype,itemid'), ('único', 'id'), ('único', 'userid,itemtype,itemid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+RESULTADO: todas las tablas coinciden con install.xml
+== moodle_ins_cli_pg
+            table_name            |    column_name    |     data_type     | is_nullable |                        column_default                        | len | prec | esc 
+----------------------------------+-------------------+-------------------+-------------+--------------------------------------------------------------+-----+------+-----
+ mdl_local_chuspasocial_comment   | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_comment_id_seq'::regclass)   |     |   64 |   0
+ mdl_local_chuspasocial_comment   | postid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_comment   | userid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_comment   | content           | text              | NO          |                                                              |     |      |    
+ mdl_local_chuspasocial_comment   | contentformat     | smallint          | NO          | 0                                                            |     |   16 |   0
+ mdl_local_chuspasocial_comment   | timecreated       | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_comment   | timemodified      | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_comment   | hidden            | smallint          | NO          | 0                                                            |     |   16 |   0
+ mdl_local_chuspasocial_follow    | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_follow_id_seq'::regclass)    |     |   64 |   0
+ mdl_local_chuspasocial_follow    | userid            | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_follow    | itemtype          | character varying | NO          | ''::character varying                                        |  10 |      |    
+ mdl_local_chuspasocial_follow    | itemid            | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_follow    | timecreated       | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_listing   | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_listing_id_seq'::regclass)   |     |   64 |   0
+ mdl_local_chuspasocial_listing   | userid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_listing   | title             | character varying | NO          | ''::character varying                                        | 255 |      |    
+ mdl_local_chuspasocial_listing   | author            | character varying | NO          | ''::character varying                                        | 255 |      |    
+ mdl_local_chuspasocial_listing   | description       | text              | YES         |                                                              |     |      |    
+ mdl_local_chuspasocial_listing   | descriptionformat | smallint          | NO          | 1                                                            |     |   16 |   0
+ mdl_local_chuspasocial_listing   | price             | numeric           | NO          | 0                                                            |     |   10 |   2
+ mdl_local_chuspasocial_listing   | externalcontact   | character varying | YES         |                                                              | 255 |      |    
+ mdl_local_chuspasocial_listing   | category          | character varying | YES         |                                                              | 100 |      |    
+ mdl_local_chuspasocial_listing   | status            | character varying | NO          | 'available'::character varying                               |  20 |      |    
+ mdl_local_chuspasocial_listing   | timecreated       | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_listing   | timemodified      | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_listing   | hidden            | smallint          | NO          | 0                                                            |     |   16 |   0
+ mdl_local_chuspasocial_lstcourse | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_lstcourse_id_seq'::regclass) |     |   64 |   0
+ mdl_local_chuspasocial_lstcourse | listingid         | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_lstcourse | courseid          | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_post      | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_post_id_seq'::regclass)      |     |   64 |   0
+ mdl_local_chuspasocial_post      | userid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_post      | courseid          | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_post      | type              | character varying | NO          | 'post'::character varying                                    |  20 |      |    
+ mdl_local_chuspasocial_post      | content           | text              | NO          |                                                              |     |      |    
+ mdl_local_chuspasocial_post      | contentformat     | smallint          | NO          | 0                                                            |     |   16 |   0
+ mdl_local_chuspasocial_post      | hidden            | smallint          | NO          | 0                                                            |     |   16 |   0
+ mdl_local_chuspasocial_post      | timecreated       | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_post      | timemodified      | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_reaction  | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_reaction_id_seq'::regclass)  |     |   64 |   0
+ mdl_local_chuspasocial_reaction  | postid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_reaction  | userid            | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_reaction  | type              | character varying | NO          | 'like'::character varying                                    |  20 |      |    
+ mdl_local_chuspasocial_reaction  | timecreated       | bigint            | NO          | 0                                                            |     |   64 |   0
+ mdl_local_chuspasocial_report    | id                | bigint            | NO          | nextval('mdl_local_chuspasocial_report_id_seq'::regclass)    |     |   64 |   0
+ mdl_local_chuspasocial_report    | itemtype          | character varying | NO          | ''::character varying                                        |  20 |      |    
+ mdl_local_chuspasocial_report    | itemid            | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_report    | reporterid        | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_report    | reason            | text              | NO          |                                                              |     |      |    
+ mdl_local_chuspasocial_report    | status            | character varying | NO          | 'open'::character varying                                    |  20 |      |    
+ mdl_local_chuspasocial_report    | resolvedby        | bigint            | YES         |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_report    | timecreated       | bigint            | NO          |                                                              |     |   64 |   0
+ mdl_local_chuspasocial_report    | timeresolved      | bigint            | YES         |                                                              |     |   64 |   0
+(52 filas)
+
+Comparación con src/db/install.xml (e555b43245f97364ed932dea7bdca06c8cabaec7):
+local_chuspasocial_reaction: 5 campos, indices [('único', 'id'), ('único', 'postid,userid')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_comment: 8 campos, indices [('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'postid'), ('no único', 'userid')]; foraneas en XMLDB: [('postid', 'local_chuspasocial_post'), ('userid', 'user')] -> COINCIDE
+local_chuspasocial_post: 9 campos, indices [('no único', 'courseid,timecreated'), ('único', 'id')]; indices de claves foraneas creados por Moodle: [('no único', 'userid')]; foraneas en XMLDB: [('userid', 'user')] -> COINCIDE
+local_chuspasocial_lstcourse: 3 campos, indices [('no único', 'courseid'), ('único', 'id'), ('único', 'listingid,courseid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_report: 9 campos, indices [('no único', 'itemtype,itemid'), ('no único', 'status'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_listing: 13 campos, indices [('no único', 'status,timecreated'), ('no único', 'userid'), ('único', 'id')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+local_chuspasocial_follow: 5 campos, indices [('no único', 'itemtype,itemid'), ('único', 'id'), ('único', 'userid,itemtype,itemid')]; indices de claves foraneas creados por Moodle: ninguno; foraneas en XMLDB: ninguna -> COINCIDE
+RESULTADO: todas las tablas coinciden con install.xml

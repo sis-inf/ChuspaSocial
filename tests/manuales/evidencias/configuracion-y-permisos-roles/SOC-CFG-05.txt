@@ -1,0 +1,2 @@
+[estudiante_cfg1] GET http://localhost:8081/admin/settings.php?section=local_chuspasocial -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Error de sección Más información sobre este error
+[estudiante_cfg1] GET http://localhost:8081/local/chuspasocial/moderation.php -> HTTP 404 | titulo: Error | chuspaqa | mensaje: Lo sentimos, pero no tiene los permisos para hacer esto (Moderar publicaciones y comentarios). Más información sobre este error | tabla de reportes visible: false

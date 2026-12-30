@@ -1,0 +1,25 @@
+[estudiante_evt1] GET http://localhost:8083/course/view.php?id=2 -> HTTP 200 | titulo: Curso: CURSO_EVT_A | chuspaqa
+[estudiante_evt1] GET http://localhost:8083/local/chuspasocial/course.php?id=2 -> HTTP 200 | titulo: CURSO_EVT_A | chuspaqa | después de enviar
+CURSO_EVT_A
+Contenido de la publicación
+Imágenes de la publicación
+Imágenes de la publicación
+Tamaño máximo de archivo: 64 MB, número máximo de archivos: 4
+Cargando...
+Tipos de archivo aceptados:
+Archivo .webp
+Imagen (JPEG) .jpg
+Imagen (PNG) .png
+Etiquetas
+Estudiante1 EVT
+25 de diciembre de 2026, 13:35
+Prueba de evento en el muro del curso
+ 0 Reportar contenido Editar publicación
+Comentarios
+Aún no hay comentarios.
+[admin] GET http://localhost:8083/report/log/index.php?chooselog=1&showusers=0&showcourses=0&id=2&user=&date=0&modid=&modaction=&origin=&edulevel=-1&logreader=logstore_standard -> HTTP 200 | titulo: CURSO_EVT_A: Registros | chuspaqa | filas de ChuspaSocial: 1
+Hora | Usuario | Afectado | Contexto | Componente | Evento | Descripción
+25 diciembre 2026, 1:35:35 PM | Estudiante1 EVT | - | Curso: CURSO_EVT_A | ChuspaSocial | Publicación creada | The user with id '4' created the post with id '2'.
+ID_POST = 2
+[admin] GET http://localhost:8083/report/log/index.php?chooselog=1&showusers=0&showcourses=0&id=3&user=&date=0&modid=&modaction=&origin=&edulevel=-1&logreader=logstore_standard -> HTTP 200 | titulo: CURSO_EVT_B: Registros | chuspaqa | filas de ChuspaSocial: 0
+Hora | Usuario | Afectado | Contexto | Componente | Evento | Descripción

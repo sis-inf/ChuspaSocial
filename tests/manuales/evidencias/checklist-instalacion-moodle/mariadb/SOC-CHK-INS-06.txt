@@ -1,0 +1,34 @@
+Commit: e555b43245f97364ed932dea7bdca06c8cabaec7 | motor: mariadb | base: moodle_ins_cli
+$ php admin/cli/upgrade.php --non-interactive
+-->local_chuspasocial
+++ update_capabilities: Éxito (1,05 segundos) ++
+++ Éxito (1,75 segundos) ++
+-->upgrade_noncore()
+++ external_update_services: Éxito (2,21 segundos) ++
+++ Éxito (3,43 segundos) ++
+== Configurando los nuevos valores por defecto ==
+Nueva configuración: local_chuspasocial/currency
+Nueva configuración: local_chuspasocial/enablemarketplace
+Nueva configuración: local_chuspasocial/postsperpage
+Nueva configuración: local_chuspasocial/maxpostlength
+Nueva configuración: local_chuspasocial/maxpostimages
+Actualización a través de línea de comandos desde 4.5.17+ (Build: 20261215) (2024100717.01) a 4.5.17+ (Build: 20261215) (2024100717.01) finalizada con éxito.
+[código de salida: 0]
+$ php admin/cli/purge_caches.php
+[código de salida: 0]
++---------+------------+
+| name    | value      |
++---------+------------+
+| version | 2026111200 |
++---------+------------+
++----------------------------------+
+| table_name                       |
++----------------------------------+
+| mdl_local_chuspasocial_comment   |
+| mdl_local_chuspasocial_follow    |
+| mdl_local_chuspasocial_listing   |
+| mdl_local_chuspasocial_lstcourse |
+| mdl_local_chuspasocial_post      |
+| mdl_local_chuspasocial_reaction  |
+| mdl_local_chuspasocial_report    |
++----------------------------------+

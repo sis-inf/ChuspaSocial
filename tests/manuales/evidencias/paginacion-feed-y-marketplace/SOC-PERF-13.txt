@@ -1,0 +1,27 @@
+[admin] GET http://localhost:8082/local/chuspasocial/listing.php?id=46 -> HTTP 200 | titulo: PERF-LIBRO-46 | chuspaqa
+[admin] GET http://localhost:8082/local/chuspasocial/listing.php?id=46 -> HTTP 200 | titulo: PERF-LIBRO-46 | chuspaqa | después de guardar
+Cambios actualizados
+×
+Descartar esta notificación
+PERF-LIBRO-46
+Autor del libro: Autor PERF
+Precio: 50,00
+Usuario: Administrador Usuario
+Fotos
+Dato de prueba
+perf@example.com
+Este contacto es externo a la institución
+×
+Descartar esta notificación
+Editar
+[
+ "natural 1500x1500, mostrada 190x190",
+ "natural 1500x1500, mostrada 190x190",
+ "natural 1500x1500, mostrada 190x190"
+]
+GET http://localhost:8082/pluginfile.php/1/local_chuspasocial/listingphoto/46/p1.png -> HTTP 200
+GET http://localhost:8082/pluginfile.php/1/local_chuspasocial/listingphoto/46/p2.png -> HTTP 200
+GET http://localhost:8082/pluginfile.php/1/local_chuspasocial/listingphoto/46/p3.png -> HTTP 200
+{"doc":279,"load":658}
+/local/chuspasocial/marketplace.php?tab=courses: documento 250, 222, 282 ms (mediana 250); Load 627, 584, 651 ms (mediana 627)
+Fotos descargadas por la rejilla del marketplace (perf_est1): 0

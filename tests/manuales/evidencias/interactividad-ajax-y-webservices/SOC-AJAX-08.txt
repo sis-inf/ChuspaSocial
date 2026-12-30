@@ -1,0 +1,9 @@
+SOC-AJAX-08 - Seguir y dejar de seguir
+Fecha: 2026-12-29
+Entorno: Moodle 4.5, PHP 8.2, MariaDB 10.11 (Docker en WSL), Chrome
+Usuarios: student1 en el perfil de teacher1 (id=3)
+Seguir: HTTP 200, followed, aria-pressed true, fila creada
+Dejar de seguir: unfollowed, aria-pressed false, fila eliminada
+Sin recargar la pagina y sin errores de consola
+Capturas tomadas antes de recompilar follow.min.js; el boton se reviso despues
+Resultado: PASA

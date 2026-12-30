@@ -1,0 +1,6 @@
+[admin] GET http://localhost:8083/report/eventlist/index.php -> HTTP 200 | titulo: Listado de eventos | Informes | Administración | chuspaqa | filtro: chuspasocial
+Comentario creado \local_chuspasocial\event\comment_created ChuspaSocial Participando crear local_chuspasocial_comment
+Listado creado \local_chuspasocial\event\listing_created ChuspaSocial Participando crear local_chuspasocial_listing
+Publicación creada \local_chuspasocial\event\post_created ChuspaSocial Participando crear local_chuspasocial_post
+Publicación eliminada \local_chuspasocial\event\post_deleted ChuspaSocial Participando borrar local_chuspasocial_post
+Reacción añadida \local_chuspasocial\event\reaction_added ChuspaSocial Participando crear local_chuspasocial_reaction

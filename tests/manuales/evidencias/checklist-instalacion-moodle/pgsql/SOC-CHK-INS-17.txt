@@ -1,0 +1,26 @@
+$ php admin/cli/upgrade.php --non-interactive   # vez 1
+No se necesita actualizar la versión instalada 4.5.17+ (Build: 20261215) (2024100717.01). ¡Gracias!
+
+[código de salida: 0]
+$ php admin/cli/upgrade.php --non-interactive   # vez 2
+No se necesita actualizar la versión instalada 4.5.17+ (Build: 20261215) (2024100717.01). ¡Gracias!
+
+[código de salida: 0]
+$ diff metadatos-y-conteos-antes metadatos-y-conteos-despues
+[sin diferencias]
+  name   |   value    
+---------+------------
+ version | 2026111200
+(1 fila)
+
+   tabla   | filas 
+-----------+-------
+ comment   |     1
+ follow    |     0
+ listing   |     1
+ lstcourse |     0
+ post      |     1
+ reaction  |     0
+ report    |     0
+(7 filas)
+

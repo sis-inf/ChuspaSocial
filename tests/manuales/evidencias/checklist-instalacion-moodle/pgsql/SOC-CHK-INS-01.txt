@@ -1,0 +1,79 @@
+$ php -v
+PHP 8.3.33 (cli) (built: Jul 28 2026 18:10:28) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.3.33, Copyright (c) Zend Technologies
+    with Zend OPcache v8.3.33, Copyright (c), by Zend Technologies
+$ php -m
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+exif
+fileinfo
+filter
+gd
+hash
+iconv
+intl
+json
+libxml
+mbstring
+mysqli
+mysqlnd
+openssl
+pcre
+PDO
+pgsql
+Phar
+random
+readline
+Reflection
+session
+SimpleXML
+soap
+sodium
+SPL
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+Zend OPcache
+zip
+zlib
+
+[Zend Modules]
+Zend OPcache
+
+$ php -i (valores requeridos por Moodle)
+Loaded Configuration File => C:\moodle-lab\etc\php.ini
+PHP Version => 8.3.33
+file_uploads => On => On
+max_input_vars => 5000 => 5000
+memory_limit => 512M => 512M
+opcache.enable => On => On
+$ composer -V
+[32mComposer[39m version [33m2.10.2[39m 2026-07-01 11:24:45
+[32mPHP[39m version [33m8.3.33[39m (C:\laragon\bin\php\php-8.3.33-Win32-vs16-x64\php.exe)
+$ node -v
+v22.23.2
+$ git --version
+git version 2.55.0.windows.4
+$ git rev-parse HEAD
+e555b43245f97364ed932dea7bdca06c8cabaec7
+SELECT VERSION();
+                          version                           
+------------------------------------------------------------
+ PostgreSQL 16.6, compiled by Visual C++ build 1942, 64-bit
+(1 fila)
+
+Conexión y directorios:
+moodle_ins_web_pg: usuarios en mdl_user = 2; datos en C:/moodle-lab/data/moodle_ins_web_pg (escribible: sí)
+moodle_ins_cli_pg: usuarios en mdl_user = 2; datos en C:/moodle-lab/data/moodle_ins_cli_pg (escribible: sí)
+moodle_ins_old_a_pg: usuarios en mdl_user = 2; datos en C:/moodle-lab/data/moodle_ins_old_a_pg (escribible: sí)
+moodle_ins_old_b_pg: usuarios en mdl_user = 2; datos en C:/moodle-lab/data/moodle_ins_old_b_pg (escribible: sí)

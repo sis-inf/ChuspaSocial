@@ -1,0 +1,16 @@
+Antes de calificar:
+[estudiante_evt1] GET http://localhost:8083/message/output/popup/notifications.php -> HTTP 200 | titulo: Notificaciones | chuspaqa
+Notificaciones: 1
+Bienvenido/a a CURSO_EVT_A hace 24 minutos 35 segundos
+[docente_evt] GET http://localhost:8083/grade/report/grader/index.php -> HTTP 200 | titulo: Editando el informe de calificaciones | CURSO_EVT_A | chuspaqa | calificación guardada: 15,00
+[estudiante_evt1] GET http://localhost:8083/message/output/popup/notifications.php -> HTTP 200 | titulo: Notificaciones | chuspaqa
+Notificaciones: 3
+Se ha publicado una nueva calificación en CURSO_EVT_A hace 1 segundos
+Se ha publicado una nueva calificación en CURSO_EVT_A hace 1 segundos
+Bienvenido/a a CURSO_EVT_A hace 24 minutos 40 segundos
+Enlaces de la notificación: Ir a: CURSO_EVT_A -> http://localhost:8083/grade/report/user/index.php?id=2
+[estudiante_evt1] GET http://localhost:8083/message/output/popup/notifications.php -> HTTP 200 | titulo: Notificaciones | chuspaqa | al pulsar la notificación
+Desde la campana, primera notificación: Se ha publicado una nueva calificación en CURSO_EVT_A hace 6 segundos Ver notificación completa
+[estudiante_evt1] GET http://localhost:8083/grade/report/user/index.php?id=2 -> HTTP 200 | titulo: Usuario | CURSO_EVT_A | chuspaqa | al pulsar la notificación en la campana
+[estudiante_evt2] GET http://localhost:8083/message/output/popup/notifications.php -> HTTP 200 | titulo: Notificaciones | chuspaqa
+Notificaciones: 0

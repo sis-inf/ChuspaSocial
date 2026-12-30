@@ -1,0 +1,16 @@
+[admin] GET http://localhost:8095/admin/tool/xmldb/index.php -> HTTP 200 | titulo: Editor XMLDB | Desarrollo | Administración | chuspaqa
+[admin] GET http://localhost:8095/admin/tool/xmldb/index.php?action=edit_xml_file&dir=%2Flocal%2Fchuspasocial%2Fdb -> HTTP 200 | titulo: Editor XMLDB | Desarrollo | Administración | chuspaqa | editor XMLDB de local/chuspasocial/db
+Editar archivo XML
+Path:	local/chuspasocial/db
+Version:	20261020
+Comment:	
+ 	
+ [Ver original] [Ver editados] [Nueva tabla] [Nueva tabla desde MySQL][Ver código SQL] [Ver código PHP] [Volver al principal]
+Tablas
+local_chuspasocial_reaction	[Edición]	[Eliminar]	[XML]
+local_chuspasocial_comment	[Edición]	[Eliminar]	[XML]
+local_chuspasocial_post	[Edición]	[Eliminar]	[XML]
+local_chuspasocial_lstcourse	[Edición]	[Eliminar]	[XML]
+local_chuspasocial_report	[Edición]	[Eliminar]	[XML]
+local_chuspasocial_listing	[Edición]	[Eliminar]	[XML]
+local_chuspasocial_follow	[Edición]	[Eliminar]	[XML]

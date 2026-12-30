@@ -1,0 +1,10 @@
+[soc1367_b] GET http://localhost:8084/message/notificationpreferences.php -> HTTP 200 | titulo: Preferencias de notificación | chuspaqa
+Preferencias de notificación de ChuspaSocial:
+ChuspaSocial 
+Calificación publicada Enviando "Calificación publicada" va "Web" estado habilitado [activado]
+Nuevo seguidor Enviando "Nuevo seguidor" va "Web" estado habilitado [activado]
+Nuevo comentario Enviando "Nuevo comentario" va "Web" estado habilitado [activado]
+Nuevo reporte Enviando "Nuevo reporte" va "Web" estado habilitado [activado]
+Privacidad de datos 
+[soc1367_b] GET http://localhost:8084/message/output/popup/notifications.php -> HTTP 200 | titulo: Notificaciones | chuspaqa | notificaciones: 1
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/profile.php?id=5 -> HTTP 200 | titulo: Estudiante Beta | chuspaqa | botones toggle-follow: 0

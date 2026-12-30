@@ -1,0 +1,7 @@
+[perf_est2] GET http://localhost:8082/local/chuspasocial/marketplace.php?tab=courses&page=0 -> HTTP 200 | titulo: Marketplace | chuspaqa | 0 elementos; documento 216 ms
+Marketplace
+Publicar libro
+Mis cursos
+Buscar
+No hay libros disponibles.
+Botones de paginación: 0

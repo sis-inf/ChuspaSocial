@@ -1,0 +1,6 @@
+[soc1367_a] GET http://localhost:8084/enrol/index.php?id=3 -> HTTP 200 | titulo: SOC1367-B | chuspaqa | muro visible: false
+Opciones de matriculación
+Curso Social B
+Profesor: Docente Social
+No se puede auto matricular en este curso.
+Continuar

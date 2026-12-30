@@ -1,0 +1,1 @@
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa | tras recargar: contador 0, aria-pressed=false

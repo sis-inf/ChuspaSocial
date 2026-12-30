@@ -1,0 +1,9 @@
+docente_ins en sistema: comment=Sí, createlisting=Sí, follow=Sí, moderate=No, post=Sí, react=Sí, report=Sí, view=Sí, viewmarketplace=Sí, postannouncement=No
+docente_ins en curso INS-A: postannouncement=Sí
+docente_ins en curso INS-B: postannouncement=No
+estudiante_a en sistema: comment=Sí, createlisting=Sí, follow=Sí, moderate=No, post=Sí, react=Sí, report=Sí, view=Sí, viewmarketplace=Sí, postannouncement=No
+estudiante_a en curso INS-A: postannouncement=No
+estudiante_a en curso INS-B: postannouncement=No
+estudiante_b en sistema: comment=Sí, createlisting=Sí, follow=Sí, moderate=No, post=Sí, react=Sí, report=Sí, view=Sí, viewmarketplace=Sí, postannouncement=No
+estudiante_b en curso INS-A: postannouncement=No
+estudiante_b en curso INS-B: postannouncement=No

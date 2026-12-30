@@ -1,0 +1,36 @@
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/profile.php?id=5 -> HTTP 200 | titulo: Estudiante Beta | chuspaqa
+EB
+Estudiante Beta
+Seguidores: 0 · Siguiendo: 0
+Warning: Undefined property: stdClass::$format in C:\moodle-lab\moodle\local\chuspasocial\profile.php on line 139
+SOC1367 Reacciones Beta
+viernes, 25 de diciembre de 2026, 13:40
+Warning: Undefined property: stdClass::$format in C:\moodle-lab\moodle\local\chuspasocial\profile.php on line 139
+SOC1367 Comentarios Beta
+viernes, 25 de diciembre de 2026, 13:40
+Controles en la página: Seguidores: 0 | Siguiendo: 0
+Botones [data-action="toggle-follow"]: 0
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/profile.php?id=5&list=followers -> HTTP 200 | titulo: Estudiante Beta | chuspaqa
+EB
+Estudiante Beta
+Seguidores: 0 · Siguiendo: 0
+Seguidores
+Nada que mostrar
+×
+Descartar esta notificación
+Warning: Undefined property: stdClass::$format in C:\moodle-lab\moodle\local\chuspasocial\profile.php on line 139
+SOC1367 Reacciones Beta
+viernes, 25 de diciembre de 2026, 13:40
+Warning: Undefin
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/profile.php?id=4&list=following -> HTTP 200 | titulo: Estudiante Alfa | chuspaqa
+EA
+Estudiante Alfa
+Seguidores: 0 · Siguiendo: 0
+Siguiendo
+Nada que mostrar
+×
+Descartar esta notificación
+Warning: Undefined property: stdClass::$format in C:\moodle-lab\moodle\local\chuspasocial\profile.php on line 139
+SOC1367 Etiqueta Curso A
+viernes, 25 de diciembre de 2026, 13:40
+Warning: Undefin

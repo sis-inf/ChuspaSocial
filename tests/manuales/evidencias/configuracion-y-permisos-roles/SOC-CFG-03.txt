@@ -1,0 +1,16 @@
+[admin] Desmarca «Habilitar el mercado» y guarda -> Cambios actualizados
+×
+Descartar esta notificación; casilla marcada tras guardar: false
+[estudiante_cfg1] GET http://localhost:8081/my/ -> HTTP 200 | titulo: Área personal | chuspaqa | navegacion principal: Página Principal | Área personal | Mis cursos | ChuspaSocial | Más
+[estudiante_cfg1] GET http://localhost:8081/local/chuspasocial/listing.php?id=1 -> HTTP 404 | titulo: Error | chuspaqa | mensaje: El marketplace está deshabilitado. Más información sobre este error
+[estudiante_cfg1] GET http://localhost:8081/local/chuspasocial/listing_edit.php -> HTTP 404 | titulo: Error | chuspaqa | mensaje: El marketplace está deshabilitado. Más información sobre este error
+[admin] Marca «Habilitar el mercado» y guarda -> Cambios actualizados
+×
+Descartar esta notificación; casilla marcada tras guardar: true
+[estudiante_cfg1] GET http://localhost:8081/my/ -> HTTP 200 | titulo: Área personal | chuspaqa | navegacion principal: Página Principal | Área personal | Mis cursos | ChuspaSocial | Libros | Más
+[estudiante_cfg1] GET http://localhost:8081/local/chuspasocial/listing.php?id=1 -> HTTP 200 | titulo: Libro CFG | chuspaqa | navegacion principal: Página Principal | Área personal | Mis cursos | ChuspaSocial | Libros | Más
+Libro CFG
+Autor del libro: Autor CFG
+Precio: 30,00
+Usuario: Estudiante1 CFG
+Editar

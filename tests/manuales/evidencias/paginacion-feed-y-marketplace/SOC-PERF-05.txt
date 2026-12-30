@@ -1,0 +1,27 @@
+local_chuspasocial_get_posts {page: -1, perpage: 20} ->
+{
+ "error": {
+  "errorcode": "invalidparameter",
+  "message": "Detectado valor de parámetro no válido",
+  "debuginfo": "Invalid page or perpage value\r\nError code: invalidparameter"
+ },
+ "ms": 77
+}
+local_chuspasocial_get_posts {page: 0, perpage: 0} ->
+{
+ "error": {
+  "errorcode": "invalidparameter",
+  "message": "Detectado valor de parámetro no válido",
+  "debuginfo": "Invalid page or perpage value\r\nError code: invalidparameter"
+ },
+ "ms": 73
+}
+local_chuspasocial_get_posts {page: 0, perpage: 51} ->
+{
+ "error": {
+  "errorcode": "invalidparameter",
+  "message": "Detectado valor de parámetro no válido",
+  "debuginfo": "Invalid page or perpage value\r\nError code: invalidparameter"
+ },
+ "ms": 72
+}

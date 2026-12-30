@@ -1,0 +1,42 @@
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/index.php -> HTTP 200 | titulo: ChuspaSocial | chuspaqa
+{
+ "ventana": "1366x768",
+ "anchoDocumento": 1351,
+ "desplazamientoHorizontal": false,
+ "tarjetas": 11,
+ "fueraDeTarjeta": [],
+ "textoDesbordado": []
+}
+Consola: [error] Permissions policy violation: unload is not allowed in this document.
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/course.php?id=2 -> HTTP 200 | titulo: Curso Social A | chuspaqa
+{
+ "ventana": "1366x768",
+ "anchoDocumento": 1351,
+ "desplazamientoHorizontal": false,
+ "tarjetas": 2,
+ "fueraDeTarjeta": [],
+ "textoDesbordado": []
+}
+Consola: [error] Permissions policy violation: unload is not allowed in this document.
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/profile.php?id=5 -> HTTP 200 | titulo: Estudiante Beta | chuspaqa
+{
+ "ventana": "1366x768",
+ "anchoDocumento": 1366,
+ "desplazamientoHorizontal": false,
+ "tarjetas": 0,
+ "fueraDeTarjeta": [],
+ "textoDesbordado": []
+}
+Consola: sin errores
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/tag.php?tag=soc1367literatura -> HTTP 200 | titulo: soc1367literatura | chuspaqa
+{
+ "ventana": "1366x768",
+ "anchoDocumento": 1366,
+ "desplazamientoHorizontal": false,
+ "tarjetas": 0,
+ "fueraDeTarjeta": [],
+ "textoDesbordado": []
+}
+Consola: sin errores
+[soc1367_a] GET http://localhost:8084/local/chuspasocial/profile.php?id=4 -> HTTP 200 | titulo: Estudiante Alfa | chuspaqa | comprobación adicional con la publicación de 2000 caracteres del caso 07
+ventana 1366x768; ancho del documento: 19634 px; desplazamiento horizontal: true

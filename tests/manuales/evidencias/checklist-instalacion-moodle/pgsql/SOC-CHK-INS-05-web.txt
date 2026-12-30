@@ -1,0 +1,12 @@
+[admin] GET http://localhost:8095/admin/index.php -> HTTP 200 | titulo: Información de la versión | chuspaqa
+[admin] GET http://localhost:8095/admin/index.php?cache=0&confirmrelease=1&confirmplugincheck=0&confirmupgrade=1 -> HTTP 200 | titulo: Comprobación de extensiones | chuspaqa | después de «Continuar»
+ChuspaSocial /local/chuspasocial 2026111200 Moodle 405 - 405 Adicional Para instalarse Cancelar esta instalación
+[admin] GET http://localhost:8095/admin/index.php?cache=0&confirmrelease=1&confirmplugincheck=1 -> HTTP 200 | titulo: Actualizando la versión | Moodle 4.5.17+ (Build: 20261215) | chuspaqa | después de «Actualizar base de datos Moodle ahora»
+local_chuspasocial
+Éxito (1,49 segundos)
+upgrade_noncore()
+Éxito (2,76 segundos)
+Continuar
+[admin] GET http://localhost:8095/admin/upgradesettings.php? -> HTTP 200 | titulo: Nuevos ajustes | Administración | chuspaqa | después de «Continuar/Guardar»
+[admin] GET http://localhost:8095/admin/plugins.php -> HTTP 200 | titulo: Vista general de extensiones | Extensiones | Administración | chuspaqa
+Fila del plugin: ChuspaSocial local_chuspasocial 0.1.0 2026111200 Desinstalar Adicional

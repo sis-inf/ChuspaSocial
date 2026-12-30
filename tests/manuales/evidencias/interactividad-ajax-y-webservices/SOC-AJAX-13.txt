@@ -1,0 +1,6 @@
+SOC-AJAX-13 - Build de follow en amd/build
+Fecha: 2026-12-29
+Primera ejecucion: con diferencias (SOC-AJAX-13-diff-antes.txt)
+Build recompilado en el commit f4a7bf7
+Segunda ejecucion: grunt sin errores y diff sin diferencias
+Resultado: PASA

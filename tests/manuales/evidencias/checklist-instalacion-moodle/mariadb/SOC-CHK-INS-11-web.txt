@@ -1,0 +1,9 @@
+[admin] GET http://localhost:8091/admin/roles/manage.php -> HTTP 200 | titulo: Definir roles | Permisos | Usuarios | Administración | chuspaqa
+Gestor: moderate = Permitir, postannouncement = Permitir
+Creador de curso: ninguna capacidad del plugin
+Profesor: comment = Permitir, post = Permitir, react = Permitir, postannouncement = Permitir
+Profesor sin permiso de edición: comment = Permitir, post = Permitir, react = Permitir
+Estudiante: comment = Permitir, post = Permitir, react = Permitir
+Invitado: ninguna capacidad del plugin
+Usuario identificado: comment = Permitir, createlisting = Permitir, follow = Permitir, post = Permitir, react = Permitir, report = Permitir, view = Permitir, viewmarketplace = Permitir
+Usuario identificado en la página principal del sitio: ninguna capacidad del plugin
