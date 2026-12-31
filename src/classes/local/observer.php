@@ -6,7 +6,7 @@
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// Moodle is distributed in the hope that it will be useful,
+// This program is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See
 // the GNU General Public License for more details.
@@ -38,8 +38,9 @@ class observer {
     /**
      * Send the private gradepublished notification to the graded student.
      *
-     * Only visible activity grades trigger a notification.
-     * Course total grade events are ignored to prevent duplicate notifications.
+     * Only visible grades trigger a notification.
+     * Course and category total grade events are ignored to prevent
+     * duplicate notifications. Activity and manual grades are preserved.
      *
      * @param \core\event\user_graded $event The event.
      * @return void
@@ -57,10 +58,10 @@ class observer {
             return;
         }
 
-        // Fetch the grade item to distinguish activity grades from course totals.
+        // Fetch the grade item to exclude course and category totals.
         $gradeitem = \grade_item::fetch(['id' => $grade->itemid]);
 
-        if (!$gradeitem || $gradeitem->itemtype !== 'mod') {
+        if (!$gradeitem || in_array($gradeitem->itemtype, ['course', 'category'], true)) {
             return;
         }
 
