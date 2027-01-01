@@ -90,6 +90,7 @@ $mine = reaction_service::has_reacted_many($postids);
 
 // Export each post with the data that the wall template needs.
 $posts = [];
+$output = $PAGE->get_renderer('core');
 foreach ($records as $record) {
     $author = core_user::get_user($record->userid);
     if (!$author) {
@@ -108,7 +109,7 @@ foreach ($records as $record) {
         'reactions' => (int) ($counts[$record->id] ?? 0),
         'hasreacted' => (bool) ($mine[$record->id] ?? false),
     ]);
-    $data = (array) $exporter->export($OUTPUT);
+    $data = (array) $exporter->export($output);
     $data['postid'] = (int) $record->id;
 
     // The exporter gives the raw content: format it for the template.
